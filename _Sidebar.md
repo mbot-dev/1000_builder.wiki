@@ -1,4 +1,4 @@
-[Home](https://github.com/mbot-dev/MML_40/wiki/home)
+[Home](https://github.com/mbot-dev/1000_builder/wiki/home)
 
 1. [Simple](https://github.com/mbot-dev/1000_builder/wiki/simple)
 2. [共通形式](https://github.com/mbot-dev/1000_builder/wiki/common)
