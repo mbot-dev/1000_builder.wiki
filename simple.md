@@ -122,3 +122,24 @@ var simpleDiagnosis = {
     outcome: ''                         // 転帰　MML0016 から選ぶ
 };
 ```
+
+### docInfo simpleModule simpleMML
+
+```javascript
+// simpleModule
+var simpleModule = {
+    docInfo: {                          // docInfo
+        contentModuleType: '',          // モジュールタイプ
+        uuid: '',                       // UUIDを発行
+        confirmDate: '',                // 確定日時 YYYY-MM-DDTHH:mm:ss
+    },
+    data: [simplePrescription | simpleLabTest | simpleDignosis]
+};
+
+// simpleMML
+var simpleMML = {
+    patient: simplePatient,
+    creator: simpleCreator,
+    content: [simpleModule]
+};
+```
