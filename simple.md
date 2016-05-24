@@ -73,7 +73,7 @@ var simpleTest = {
     registId: '',                           // 検査Id
     registTime: '',                         // 受付日時 YYYY-MM-DDTHH:mm:ss
     reportTime: '',                         // 報告日時 YYYY-MM-DDTHH:mm:ss
-    reportStatusCode: '',                   // 報告状態 コード  mmlLb0001
+    reportStatusCode: '',                   // 報告状態コード 検査中:mid  最終報告:final
     reportStatusName: '',                   // 報告状態
     codeSystem: '',                         // 検査コード体系名
     facilityName: '',                       // 検査依頼施設
