@@ -148,11 +148,11 @@ var jsonRpc2 = {
     id: ''                              // RPCのId（クライアントで発番）
 };
 
-// RPC 言語に依存
+// RPC POST方法言語に依存
 function rpc () {
     url: 'https://1000-builder/api/v1', // URL               
     contentType: 'application/json',    // MIME contentType
-    body: jsonRpc2,                     // body text/binary 
+    body: jsonRpc2,                     // body text/binary
     http_method: 'POST'                 // method
 };
 ```
