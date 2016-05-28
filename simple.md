@@ -46,6 +46,7 @@ var simpleCreator = {
 
 ```javascript
 var simplePrescription = {
+    contentModuleType: 'prescription'           // MML公式名称
     medication: [
         {
             issuedTo: '',                       // 院外処方:external 院内処方:internal
@@ -70,6 +71,7 @@ var simplePrescription = {
 
 ```javascript
 var simpleTest = {
+    contentModuleType: 'test'               // MML公式名称
     registId: '',                           // 検査Id
     registTime: '',                         // 受付日時 YYYY-MM-DDTHH:mm:ss
     reportTime: '',                         // 報告日時 YYYY-MM-DDTHH:mm:ss
@@ -113,6 +115,7 @@ var simpleItem = {
 
 ```javascript
 var simpleDiagnosis = {
+    contentModuleType: 'registeredDiagnosis'    // MML公式名称
     diagnosis: '',                      // 傷病名
     code: '',                           // コード
     system: '',                         // コード体系
@@ -123,24 +126,18 @@ var simpleDiagnosis = {
 };
 ```
 
-### docInfo simpleModule simpleMML
+### simpleMML jsonRpc2
 
 ```javascript
-// simpleModule
-var simpleModule = {
-    docInfo: {                          // docInfo
-        contentModuleType: '',          // モジュールタイプ
-        uuid: '',                       // UUIDを発行
-        confirmDate: '',                // 確定日時 YYYY-MM-DDTHH:mm:ss
-    },
-    data: [simplePrescription | simpleLabTest | simpleDiagnosis]
-};
-
-// simpleMML
+// simpleMML コンテナ
 var simpleMML = {
     patient: simplePatient,             // simplePatient
     creator: simpleCreator,             // simpleCreator
-    content: [simpleModule]             // [simpleModule]
+    mmlInfo: {                          // 簡単なメタ情報をつける
+        uuid: '',                       // UUIDを発行
+        confirmDate: '',                // 確定日時 YYYY-MM-DDTHH:mm:ss
+    },
+    content: [simplePrescription| simpleDiagnosis | simpleTest...]
 };
 
 // JSON-RPC 2.0
@@ -149,6 +146,14 @@ var jsonRpc2 = {
     method: 'build',                    // method名 'build'
     params: [simpleMML],                // [simpleMML]
     id: ''                              // RPCのId（クライアントで発番）
+};
+
+// RPC 言語に依存
+function rpc () {
+    url: 'https://1000-builder/api/v1', // URL               
+    contentType: 'application/json',    // MIME contentType
+    body: jsonRpc2,                     // body text/binary 
+    http_method: 'POST'                 // method
 };
 ```
 
