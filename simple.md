@@ -126,7 +126,7 @@ var simpleDiagnosis = {
 };
 ```
 
-### simpleMML jsonRpc2
+### simpleMML JSON-RPC 2.0
 
 ```javascript
 // simpleMML コンテナ
@@ -148,9 +148,9 @@ var jsonRpc2 = {
     id: ''                              // RPCのId（クライアントで発番）
 };
 
-// RPC POST方法言語に依存
+// RPC POST方法は処理系に依存
 function rpc () {
-    url: 'https://1000-builder/api/v1', // URL               
+    url: 'https://1000-builder/api/v1', // エンドポイント URL               
     contentType: 'application/json',    // MIME contentType
     body: jsonRpc2,                     // body text/binary
     http_method: 'POST'                 // method
