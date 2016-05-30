@@ -133,10 +133,8 @@ var simpleDiagnosis = {
 var simpleMML = {
     patient: simplePatient,             // simplePatient
     creator: simpleCreator,             // simpleCreator
-    mmlInfo: {                          // 簡単なメタ情報をつける
-        uuid: '',                       // UUIDを発行
-        confirmDate: '',                // 確定日時 YYYY-MM-DDTHH:mm:ss
-    },
+    uuid: '',                           // MML文書のUUID
+    confirmDate: '',                    // MML文書の確定日時 YYYY-MM-DDTHH:mm:ss
     content: [simplePrescription| simpleDiagnosis | simpleTest...]
 };
 
@@ -152,7 +150,7 @@ var jsonRpc2 = {
 function rpc () {
     url: 'https://1000-builder/api/v1', // エンドポイント URL               
     contentType: 'application/json',    // MIME contentType
-    body: jsonRpc2,                     // body text/binary
+    body: jsonRpc2,                     // body text
     http_method: 'POST'                 // method
 };
 ```
