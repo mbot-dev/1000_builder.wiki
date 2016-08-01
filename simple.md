@@ -8,7 +8,7 @@ var simplePatient = {
     kanjiName: '',                          // 漢字の氏名（氏名は漢字、カナ、ローマ字のどれか一つ必須）
     kanaName: '',                           // カナの氏名（同上）
     romanName: '',                          // ローマ字の氏名（同上）
-    gender: '',                             // 性別 MML0010を使用 (女:femail 男:male その他:other 不明:unknown)
+    gender: '',                             // 性別 MML0010を使用 (女:female 男:male その他:other 不明:unknown)
     dateOfBirth: '',                        // 生年月日 YYYY-MM-DD 形式
     maritalStatus: '',                      // 婚姻状況 MML0011を使用（オプション）
     nationality: '',                        // 国籍（オプション）
@@ -207,7 +207,8 @@ var accessToken = null;
 // PostできなかったSimpleCompositionを保存しておくQueue
 var queue = [];
 //------------------------------------------------------------------
-// [Client Credentials Grant flow of the OAuth 2 specification](https://tools.ietf.org/html/rfc6749#section-4.4)
+// Client Credentials Grant flow of the OAuth 2 specification
+// https://tools.ietf.org/html/rfc6749#section-4.4
 // Must use HTTPS endpoints in production
 // consumer key and secret below are invalid in production stage
 //------------------------------------------------------------------
