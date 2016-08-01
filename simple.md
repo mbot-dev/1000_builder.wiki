@@ -2,66 +2,92 @@
 
 ```javascript
 var simplePatient = {
-    id: '',                         // 患者Id
-    idType: '',                     // Idタイプ MML0024
-    facilityId: '',                 // 医療連携等のために施設に発番ているId
-    kanjiName: '',                  // 漢字の氏名
-    kanaName: '',                   // カナ
-    romanName: '',                  // ローマ字
-    sex: '',                        // 性別 MML0010
-    birthday: '',                   // 生年月日 YYYY-MM-DD
-    maritalStatus: '',              // 婚姻状況 MML0011 オプション
-    nationality: '',                // 国籍 オプション
-    zipCode: '',                    // 郵便番号
-    address: '',                    // 住所
-    telephone: '',                  // 電話番号
-    mobile: '',                     // モバイル
-    email: ''                       // 電子メール オプション
+    id: '',                                 // 患者ID
+    idType: '',                             // IDのタイプ MML0024 を使用する
+    facilityId: '',                         // 医療連携用の施設（患者がかかっている病院）IDでプロジェクトから指定される
+    kanjiName: '',                          // 漢字の氏名（氏名は漢字、カナ、ローマ字のどれか一つ必須）
+    kanaName: '',                           // カナの氏名（同上）
+    romanName: '',                          // ローマ字の氏名（同上）
+    gender: '',                             // 性別 MML0010を使用 (女:femail 男:male その他:other 不明:unknown)
+    dateOfBirth: '',                        // 生年月日 YYYY-MM-DD 形式
+    maritalStatus: '',                      // 婚姻状況 MML0011を使用（オプション）
+    nationality: '',                        // 国籍（オプション）
+    postalCode: '',                         // 郵便番号（オプション）
+    address: '',                            // 住所（オプション）
+    telephone: '',                          // 電話番号（オプション）
+    mobile: '',                             // モバイル（オプション）
+    email: ''                               // 電子メール（オプション）
 };
+
 ```
 
 #### 記載者
 
 ```javascript
 var simpleCreator = {
-    id: '',                         // 医師Id
-    idType: '',                     // Idタイプ MML0024
-    kanjiName: '',                  // 医師名
-    prefix: '',                     // 肩書き等 オプション
-    degree: '',                     // 学位 オプション
-    facilityId: '',                 // 医療連携のために施設に振られているId
-    facilityIdType: '',             // 上記施設IDを発番している体系 MML0027
-    facilityName: '',               // 施設名
-    facilityZipCode: '',            // 施設郵便番号
-    facilityAddress: '',            // 施設住所
-    facilityPhone: '',              // 施設電話番号
-    departmentId: '',               // 医科用:MML0028 歯科用:MML0030
-    departmentIdType: '',           // 診療科コードのタイプ MML0029
-    departmentName: '',             // 診療科名
-    license: ''                     // 医療資格 MML0026
+    id: '',                                 // 医師ID
+    idType: '',                             // IDのタイプ MML0024 を使用する
+    kanjiName: '',                          // 医師名（kanjiName、kanaName、romanNameのどれか一つ必須）
+    prefix: '',                             // 肩書き等（オプション）
+    degree: '',                             // 学位（オプション）
+    facilityId: '',                         // 医療連携用の施設ID プロジェクトから指定される
+    facilityIdType: '',                     // 上記施設IDを発番している体系 MML0027を使用（ca|insurance|monbusho|JMARI|OID)
+    facilityName: '',                       // 施設名
+    facilityZipCode: '',                    // 施設郵便番号
+    facilityAddress: '',                    // 施設住所
+    facilityPhone: '',                      // 施設電話番号
+    departmentId: '',                       // 医科用の場合は MML0028、歯科用の場合は MML0030 から選ぶ（オプション）
+    departmentIdType: '',                   // 医科用の診療科コードの場合はmedicalを、歯科用の診療科コードの場合はdentalを指定するMML0029(medical|dental|facility)から選ぶ（オプション）
+    departmentName: '',                     // 診療科名（オプション）
+    license: ''                             // 医療資格 MML0026を使用（オプション）
 };
+
 ```
 
 #### 処方
 
 ```javascript
 var simplePrescription = {
-    contentModuleType: 'prescription'           // MML公式名称
+    contentType: 'Medication'                   // Medication
     medication: [
         {
             issuedTo: '',                       // 院外処方:external 院内処方:internal
-            medicine: '',                       // 処方薬
+            medicine: '',                       // 処方薬名称
             medicineCode: '',                   // 処方薬コード
             medicineCodeSystem: '',             // コード体系
-            dose: 0,                            // 1回の量
+            dose: 0,                            // 数量
             doseUnit: '',                       // 単位
-            frequencyPerDay: 0,                 // 1日の内服回数
-            startDate: '',                      // 服薬開始日 YYYY-MM-DD
-            duration: 7,                        // 服薬期間
-            instruction: '',                    // 用法
-            PRN: false,                         // 頓用の時: true
-            brandSubstitutionPermitted: false,  // ジェネリック可否
-            longTerm: false                     // 長期処方の時: true
+            frequencyPerDay: 0,                 // 1日の内服回数（オプション）
+            startDate: '',                      // 服薬開始日 YYYY-MM-DD（オプション）
+            duration: '',                       // 服薬期間　P数値Dで記述（オプション）
+            instruction: '',                    // 用法（オプション）
+            PRN: false,                         // 頓用の時true（オプション）
+            brandSubstitutionPermitted: false,  // ジェネリック可否 省略時は可とみなす（オプション）
+            longTerm: false                     // 長期処方の時true（オプション）
+        },
+    ]
+};
+```
+
+#### 注射
+
+```javascript
+var simpleInjection = {
+    contentType: 'Injection'                    // Injection
+    medication: [
+        {
+            medicine: '',                       // 薬剤名称
+            medicineCode: '',                   // 薬剤コード
+            medicineCodeystem: '',              // コード体系
+            dose: '',                           // 用量
+            doseUnit: '',                       // 単位
+            startDateTime: '',                  // 投与開始日時 YYYY-MM-DDTHH:mm:ss（オプション）
+            endDateTime: '',                    // 投与終了日時 YYYY-MM-DDTHH:mm:ss（オプション）
+            instruction: '',                    // 用法指示（オプション）
+            route: '',                          // 投与経路 投与する注射ルートを記載する。例：右前腕留置ルート，右鎖骨下中心静脈ルート（オプション）
+            site: '',                           // 投与部位 注射した部位を記載する。例：右上腕三角，腹部（オプション）
+            deliveryMethod: '',                 // 注射方法 例：筋注，皮下注，静注，点滴静注，中心静脈注射（オプション）
+            batchNo: ''                         // 処方番号 これにより用法が共通する薬剤をまとめて一つの処方単位とすることができる。（オプション）
         },
     ]
 };
@@ -71,43 +97,45 @@ var simplePrescription = {
 
 ```javascript
 var simpleTest = {
-    contentModuleType: 'test'               // MML公式名称
-    registId: '',                           // 検査Id
-    registTime: '',                         // 受付日時 YYYY-MM-DDTHH:mm:ss
-    reportTime: '',                         // 報告日時 YYYY-MM-DDTHH:mm:ss
-    reportStatusCode: '',                   // 報告状態コード 検査中:mid  最終報告:final
-    reportStatusName: '',                   // 報告状態
-    codeSystem: '',                         // 検査コード体系名
-    facilityName: '',                       // 検査依頼施設
-    facilityId: '',                         // 検査依頼施設Id
-    facilityIdType: '',                     // 検査依頼施設Idタイプ MML0027
-    labCenter: {
-        id: '',                             // 検査会社代表の個人Id
-        idType: '',                         // Idタイプ
-        kanjiName: '',                      // 検査実施施設の代表
-        facilityId: '',                     // 施設Id
-        facilityIdType: '',                 // 施設Id のタイプ MML0027
-        facilityName: '',                   // 検査実施会社の名称
-        facilityZipCode: '',                // 検査実施会社の郵便番号
-        facilityAddress: '',                // 検査実施会社の住所
-        facilityPhone: '',                  // 検査実施会社の電話
-        license: ''                         // 医療資格 MML0026
+    contentType: 'Laboratory Report'            // Laboratory Report
+    context: {                                  // 検査を実施した時の文脈
+        issuedId: '',                           // 検査依頼ID
+        issuedTime: '',                         // 受付日時 YYYY-MM-DDTHH:mm:ss 形式
+        resultIssued: '',                       // 報告日時 YYYY-MM-DDTHH:mm:ss 形式
+        resultStatus: '',                       // 報告状態 最終報告または検査中
+        resultStatusCode: '',                   // 報告状態コード  検査中:mid  最終報告:final
+        codeSystem: '',                         // 検査コード体系名
+        facilityName: '',                       // 検査依頼施設名称
+        facilityId: '',                         // 検査依頼施設ID
+        facilityIdType: '',                     // 検査依頼施設IDタイプ
+        laboratory: {                           // 検査実施施設の情報
+            id: '',                             // 施設で発番している代表のID
+            idType: '',                         // 施設で付番されているIDであることを示す
+            kanjiName: '',                      // 施設の代表（kanjiName、kanaName、romanNameのどれか一つは必須）代表とは?
+            facilityId: '',                     // 施設のID プロジェクトから指定
+            facilityIdType: '',                 // MML0027を使用 プロジェクトから指定
+            facilityName: '',                   // 施設の名称
+            facilityZipCode: '',                // 施設の郵便番号
+            facilityAddress: '',                // 施設の住所
+            facilityPhone: '',                  // 施設の電話
+            license: ''                         // MML0026を使用（オプション）
+        }
     },
-    testItem: []
+    testItem: []                                // 検査項目と結果値の配列
 };
-// テスト項目と結果値
+// 検査項目と結果値
 var simpleItem = {
-    spcCode: '',                            // 検体コード
-    spcName: '',                            // 検体名
-    testCode: '',                           // テスト項目コード
-    testName: '',                           // テスト項目名
-    testResult: '',                         // 結果値
-    unit: '',                               // 単位
-    low: '',                                // 下限値
-    up: '',                                 // 上限値
-    out: '',                                // フラグ
-    memoCode: '',                           // メモコード
-    memo: ''                                // メモ
+    spcCode: '',                                // 検体コード
+    spcName: '',                                // 検体名称
+    testCode: '',                               // テスト項目コード
+    testName: '',                               // テスト項目名
+    testResult: '',                             // 結果値
+    unit: '',                                   // 単位
+    low: '',                                    // 下限値
+    up: '',                                     // 上限値
+    out: '',                                    // フラグ
+    memoCode: '',                               // メモコード
+    memo: ''                                    // メモ
 };
 ```
 
@@ -115,43 +143,179 @@ var simpleItem = {
 
 ```javascript
 var simpleDiagnosis = {
-    contentModuleType: 'registeredDiagnosis'    // MML公式名称
-    diagnosis: '',                      // 傷病名
-    code: '',                           // コード
-    system: '',                         // コード体系
-    category: '',                       // カテゴリー　MML0012 ~ MML0015
-    startDate: '',                      // 開始日　YYYY-MM-DD
-    endDate: '',                        // 終了日　YYYY-MM-DD
-    outcome: ''                         // 転帰　MML0016
+    contentType: '',                            // Medical Diagnosis
+    diagnosis: '',                              // 疾患名
+    code: '',                                   // 疾患コード
+    system: '',                                 // 疾患コード体系名
+    category: '',                               // 診断の分類　MML0012からMML0015を使用（オプション）
+    dateOfOnset: '',                            // 疾患開始日 YYYY-MM-DD 形式（オプション）
+    dateOfRemission: '',                        // 疾患終了日 YYYY-MM-DD 形式（オプション）
+    outcome: ''                                 // 転帰 MML0016を使用（オプション）
 };
 ```
 
-### simpleMML JSON-RPC 2.0
+#### バイタルサイン
 
 ```javascript
-// simpleMML コンテナ
-var simpleMML = {
-    patient: simplePatient,             // simplePatient
-    creator: simpleCreator,             // simpleCreator
-    uuid: '',                           // MML文書のUUID
-    confirmDate: '',                    // MML文書の確定日時 YYYY-MM-DDTHH:mm:ss
-    content: [simplePrescription| simpleDiagnosis | simpleTest...]
+var simpleVitalSign = {
+    contentType: 'Vital Sign',                  // contentTypeをVital Signにする
+    context: {                                  // バイタルサインが計測された時のコンテキスト（オプション）
+        observer: '',                           // バイタルサインを計測した人（オプション）
+    },
+    item: [],                                   // バイタルサイン項目の配列
+    observedTime: '',                           // バイタルサインを観察した時間 YYYY-MM-DDTHH:mm:ss 形式
+    protocol: {                                 // バイタルサインの測定方法を記載する親エレメント（オプション）
+        position: '',                           // バイタルサインを測定した時の体位 mmlVs03を使用（オプション）
+        device: '',                             // バイタルサインの測定に使用した機材、デバイス。聴診器、水銀柱血圧計、機械式血圧計、動脈内プローベなど。（オプション）
+        bodyLocation: ''                        // バイタルサインを測定した身体の部位。右上腕、左下腿など（オプション）
+    }
 };
+// バイタルサイン項目
+var vitalItem {
+    itemName: '',                               // バイタルサイン項目 mmlVs01を使用
+    numValue: 0,                                // 計測値
+    unit: ''                                    // 単位 mmlVs02を使用
+});
+```
 
-// JSON-RPC 2.0
-var jsonRpc2 = {
-    jsonrpc: '2.0',                     // must be '2.0'
-    method: 'build',                    // method名 'build'
-    params: [simpleMML],                // [simpleMML]
-    id: ''                              // RPCのId（クライアントで発番）
+### SimpleComposition
+
+```javascript
+var simpleComposition = {                       // POSTする simpleComposition
+    context: {                                  // context: 確定時の文脈
+        uuid: uid,                              // UUID
+        confirmDate: confirmDate,               // 確定日時 YYYY-MM-DDTHH:mm:ss
+        patient: simplePatient,                 // 対象患者
+        creator: simpleCreator                  // 担当/責任医師
+    },
+    content: [simplePrescription etc.]          // content: 臨床データで上記のsimplePrescriptionからsimpleVitalSignまでのうちの一つ
 };
+```
 
-// RPC POST方法は処理系に依存
-function rpc () {
-    url: 'https://1000-builder/api/v1', // エンドポイント URL               
-    contentType: 'application/json',    // MIME contentType
-    body: jsonRpc2,                     // body text
-    http_method: 'POST'                 // method
+### POST手順
+
+ * プロジェクトから支給された consumer key とsecret で Access Token を取得する
+ * Access Token を Authorization Headerにセットして HTTP POST を実行する
+ * Access Token には有効期間が設定されているので失効したら再度取得から行う
+
+下記に JavaScript でのサンプルコードを示す。
+
+```javascript
+// Access Token
+var accessToken = null;
+
+// PostできなかったSimpleCompositionを保存しておくQueue
+var queue = [];
+//------------------------------------------------------------------
+// [Client Credentials Grant flow of the OAuth 2 specification](https://tools.ietf.org/html/rfc6749#section-4.4)
+// Must use HTTPS endpoints in production
+// consumer key and secret below are invalid in production stage
+//------------------------------------------------------------------
+var getAccessToken = function () {
+    var xhr = new XMLHttpRequest();
+
+    // プロジェクトから支給された consumer key（デモ用）
+    var consumerKey = '2a1ecdd5-a1ec-4226-aaac-e42b8d602c1e';
+
+    // プロジェクトから支給された secret（デモ用）
+    var secret = '5dbe45c15f68209ff401e1e218639c25e86067bb7d11438d9ca343681b1cc141';
+
+    // 上記二つをコロンで連結し base64 でエンコードする
+    var base64 = btoa(consumerKey + ':'　+　secret);
+
+    // ポスト先は /oauth2/token
+    xhr.open('POST', '/oauth2/token', true);
+
+    // 認証用の HTTP Header をセットする
+    xhr.setRequestHeader('Authorization', 'Basic ' + base64);
+
+    // Content type は application/x-www-form-urlencoded
+    xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded;charset=utf-8');
+
+    // ポストするデータは grant_type=client_credentials で URL エンコードする
+    var postString = encodeURI('grant_type=client_credentials');
+
+    // Event listener XMLHttpRequest固有
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+
+            // レスポンスを調べる
+            if (xhr.status === 200 ) {
+                // HTTP Status が 200 で正常取得できた場合
+                // レスポンステキストをパースしてJSONに変換する
+                // 結果は {token_type: 'bearer', access_token: 'token', expires_in: ''有効期間秒''}
+                var parsed = JSON.parse(xhr.responseText);
+                if (parsed.token_type === 'bearer' && parsed.hasOwnProperty('access_token')) {
+                    // token_type が 'bearer' であることを確認しaccessTokenへ保存
+                    accessToken = parsed.access_token;
+
+                    // queueに残っているsimpleCompositionをPOSTする
+                    while (queue.length > 0) {
+                        var simple = queue.shift(); // 先頭から取り出す
+                        post(simple);
+                    }
+
+                } else {
+                    var e = new Error('Unexpected server response');
+                    alert(e);
+                }
+            } else {
+                // status !== 200 の原因
+                // consumerKey または secretの誤り
+                // Authorization ヘッダーの誤り
+                // Content-typeの誤り
+                // grant_type=client_credentials がセットされていない
+                // 戻り値 {error: invalid_request(400) | invalid_client(401)}
+                var err = JSON.parse(xhr.responseText);
+                alert(new Error(err.error + ' ' + xhr.status));
+            }
+        }
+    }
+    xhr.send(postString);
+};
+//------------------------------------------------------------------
+// simpleCompositionをポストする
+//------------------------------------------------------------------
+var post = function (simpleComposition) {
+    var xhr = new XMLHttpRequest();
+
+    // ポスト先 /1000/simple/v1
+    xhr.open('POST', '/1000/simple/v1', true);
+
+    // Authorizationヘッダーを Bearer accessToken にセットする
+    xhr.setRequestHeader('Authorization', 'Bearer ' + accessToken);
+
+    // contentType = json
+    xhr.setRequestHeader('Content-type', 'application/json');
+
+    // Event listener XMLHttpRequest固有
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+
+            // レスポンスを調べる
+            if (xhr.status > 199 && xhr.status < 300) {
+                // response = 200, responseからJSONを生成する
+                var parsed = JSON.parse(xhr.responseText);
+                // paresed.mml が結果の MML4.0
+                alert(parsed.mml);
+
+            } else if (xhr.status > 399 && xhr.status < 500) {
+                // status = 400 | 401 | 403 の原因
+                // access tokenが失効しているか不正な場合
+                // Authorization に Bearer token がセットされていない
+                // ポストするsimpleCompositionを一旦 Queue に保存する
+                queue.push(simpleComposition);
+
+                // Tokenを再取得する
+                // 成功すると保存した simpleCompositionが再度POSTされる
+                getAccessToken();
+            } else {
+                // simpleCompositionに誤りがある
+                alert(new Error(xhr.status));
+            }
+        }
+    }
+    xhr.send(JSON.stringify(simpleComposition));
 };
 ```
 
