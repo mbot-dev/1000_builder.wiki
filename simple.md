@@ -105,6 +105,15 @@ var simpleCreator = {
 };
 ```
 
+##### アクセス権
+```javascript
+var simpleAccessRight = {
+    patient: '',                                // 患者に与えるアクセス権 read | none
+    creator: '',                                // 記載者施設に与えるアクセス権 all | none
+    experience: ''                              // 診療歴のある施設に与えるアクセス権 read | none
+};
+```
+
 ##### 健康保険情報
 ```javascript
 var simpleHealthInsurance = {
@@ -685,7 +694,8 @@ var simpleComposition = {                       // POSTする simpleComposition
         uuid: uuid,                             // UUID
         confirmDate: confirmDate,               // 確定日時 YYYY-MM-DDTHH:mm:ss
         patient: simplePatient,                 // 対象患者
-        creator: simpleCreator                  // 責任医師
+        creator: simpleCreator,                 // 責任医師
+        accessRight: simpleAccessRight          // この情報へのアクセス権
     },
     content: [simplePrescription etc.]          // content: 臨床データで5のデータ形式うちの一つをセット
 };
