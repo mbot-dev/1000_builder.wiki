@@ -21,7 +21,7 @@
 ### 4. API一覧
 
 | 情報の種類 | データ形式 | メソッド | エンドポイント
-| ----- | ----------- |
+| ----- | ----------- | -------- | ----------- | 
 | 患者情報 | simplePatient | POST/DELETE | /mml/api/v1/patientInfo
 | 健康保険情報 | simpleHealthInsurance | POST/DELETE | /mml/api/v1/healthInsurance
 | 診断履歴 | simpleRegisteredDiagnosis | POST/DELETE | /mml/api/v1/registeredDiagnosis
