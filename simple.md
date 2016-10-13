@@ -1,6 +1,6 @@
 #### 1. MML 4 アップコンバータとは
 
-　電子カルテなどの医療情報システムに簡単なAPIを提供し、千年カルテが必要とするMML4.0形式のデータを生成するAPIサーバー。
+　電子カルテなどの医療情報システムに簡単なAPIを提供し、千年カルテが必要とするMML4.0形式のデータを生成するAPIサーバー。  
 
 
 #### 2. API を使用するメリット
@@ -19,7 +19,6 @@
 
 
 #### 4. API一覧
-
 | 情報の種類 | データ形式 | エンドポイント |
 | -------- | --------- | ----------- |
 | 患者情報 | simplePatient | /mml/api/v1/patientInfo
@@ -40,26 +39,35 @@
 | 注射記録 | simpleInjection | /mml/api/v1/injection
 | 透析記録 | 開発中 | /mml/api/v1/hemodialysis
 
-HTTP メソッド
- * 生成する場合 POST
- * 修正する場合 POST（8節参照）
- * 削除する場合 DELETE（8節参照）
+上記以外の重要なデータ形式
 
-その他のデータ形式
- * 記載者（責任医師等）　simpleCreator
- * 外部参照　extRef
- * アクセス件　simpleRight
- * データPOST時のラッパー　simpleComposition（6.コンポジションで説明）
+| 情報の種類 | データ形式 |
+| -------- | --------- |
+| 記載者（責任医師等） | simpleCreator |
+| 外部参照 | extRef |
+| アクセス件 | simpleRight |
+| データPOST時のラッパー | simpleComposition（6.コンポジションで説明） |
+
+HTTP メソッド
+
+| 用途 | メソッド | 備考  |
+| -------- | --------- | ----------- |
+| 生成 | POST | 　|
+| 修正 | POST | 8節参照　|
+| 削除 | DELETE | 8節参照　|
 
 
 #### 5. データ形式一覧
 記述方法
  * データ構造はJSONで示す。（javaScriptのリテラルで記載）
  * 属性説明の後の記号は下記を意味する。（XMLの出現パラメータに同じ）
-  - 記号なし 必須、必ず1回出現
-  - ？  オプション、0回もしくは1回出現
-  - ＋  必須、一回以上出現
-  - ＊  オプション、0回以上出現
+
+| 記号 | 意味 |
+| --- | ---- |
+| 記号なし | 必須、必ず1回出現 |
+| ？ | オプション、0回もしくは1回出現 |
+| ＋ | 必須、一回以上出現 |
+| ＊ | オプション、0回以上出現 |
 
 
 属性設定について
@@ -680,7 +688,8 @@ var simpleInjection = {
 #### 6. コンポジション
 
  * 上記情報データをRESTエンドポイントへPOSTする場合は、下記ラッパーオブジェクト simpleCompositionを使用する。
- * コンポジションはコンテキストとコンテントからなる。(コンポジション = コンテキスト + コンテント) ＊1)
+ * コンポジションはコンテキストとコンテントからなる。
+ * i.e. コンポジション = コンテキスト + コンテント ＊1)
  * コンテキストは医学イベントの文脈となる情報である。
  * コンテントには上記のデータ形式の内、一つをセットする。
  * POSTするコンポジションにはUUIDを発番し、それをコンテキストのuuidにセットする必要がある。
@@ -708,11 +717,16 @@ var simpleComposition = {                       // POSTする simpleComposition
  * 発行された（受信した）Access TokenをHTTP Headerにセットし、POSTを実行する。
  * Access Token には有効期間が設定されているため、失効したら（POSTのResponseがHTTP status 401）再度認証から行う。
 
-仕様等
- * 手順は、RFC6749 Client Credentials Grant flow of the OAuth 2 specification に準拠
- * Access TokenはRFC7516 JWE (JSON Web Encryption )を採用
+仕様
+
+| 対象 | 仕様 |
+| ----- | ----------- |
+| 認証とアクセス方法 | RFC6749 Client Credentials Grant flow of the OAuth 2 specification |
+| Access Token | RFC7516 JWE (JSON Web Encryption ) |
+
 
 下記に JavaScript でのサンプルコードを示す。
+
 
 ```javascript
 // Access Token
@@ -903,12 +917,12 @@ var patient = {
 ```
 
 
-#### 9-2. 診療科コード
- * 診療科コードは病院（施設）で固有に発番されているものを使用する。
+#### 9-2. 診療科コードと施設コード
 
-
-#### 9-3. 医療機関（施設）コード
- * 施設（医療機関コード）はプロジェクトから発番されたOIDを使用する。
+| Value | Description |
+| ----- | ----------- |
+| 診療科コード | 施設で発番されているもの |
+| 施設コード | プロジェクトから発番されたOID |
 
 
 #### 10. MMLテーブル一覧
