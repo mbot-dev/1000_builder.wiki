@@ -20,25 +20,25 @@
 
 ### 4. API一覧
 
-| 情報の種類 | データ形式 | メソッド | エンドポイント
-| ----- | ----------- | -------- | ----------- | 
-| 患者情報 | simplePatient | POST/DELETE | /mml/api/v1/patientInfo
-| 健康保険情報 | simpleHealthInsurance | POST/DELETE | /mml/api/v1/healthInsurance
-| 診断履歴 | simpleRegisteredDiagnosis | POST/DELETE | /mml/api/v1/registeredDiagnosis
-| 生活習慣 | simpleLifestyle | POST/DELETE | /mml/api/v1/lifestyle
-| 基礎的診療情報 | simpleBaseClinic | POST/DELETE | /mml/api/v1/baseClinic
-| 初診時特有情報 | simpleFirstClinic | POST/DELETE | /mml/api/v1/firstClinic
-| 経過記録 | simpleProgressCourse | POST/DELETE | /mml/api/v1/progressCourse
-| 手術記録 | simpleSurgery | POST/DELETE | /mml/api/v1/surgery
-| 臨床サマリー | simpleSummary | POST/DELETE | /mml/api/v1/summary
-| 検歴情報 | simpleTest | POST/DELETE | /mml/api/v1/test
-| 報告書 | simpleReport | POST/DELETE | /mml/api/v1/report
-| 紹介状 | simpleReferral | POST/DELETE | /mml/api/v1/referral
-| バイタルサイン | simpleVitalSign | POST/DELETE | /mml/api/v1/vitalsign
-| 体温表 | simpleFlowSheet | POST/DELETE | /mml/api/v1/flowsheet
-| 処方箋 | simplePrescription | POST/DELETE | /mml/api/v1/prescription
-| 注射記録 | simpleInjection | POST/DELETE | /mml/api/v1/injection
-| 透析記録 | 開発中 | POST/DELETE | /mml/api/v1/hemodialysis
+| 情報の種類 | データ形式 | エンドポイント |
+| -------- | --------- | ----------- |
+| 患者情報 | simplePatient | /mml/api/v1/patientInfo
+| 健康保険情報 | simpleHealthInsurance | /mml/api/v1/healthInsurance
+| 診断履歴 | simpleRegisteredDiagnosis | /mml/api/v1/registeredDiagnosis
+| 生活習慣 | simpleLifestyle | /mml/api/v1/lifestyle
+| 基礎的診療情報 | simpleBaseClinic | /mml/api/v1/baseClinic
+| 初診時特有情報 | simpleFirstClinic | /mml/api/v1/firstClinic
+| 経過記録 | simpleProgressCourse | /mml/api/v1/progressCourse
+| 手術記録 | simpleSurgery | /mml/api/v1/surgery
+| 臨床サマリー | simpleSummary | /mml/api/v1/summary
+| 検歴情報 | simpleTest | /mml/api/v1/test
+| 報告書 | simpleReport | /mml/api/v1/report
+| 紹介状 | simpleReferral | /mml/api/v1/referral
+| バイタルサイン | simpleVitalSign | /mml/api/v1/vitalsign
+| 体温表 | simpleFlowSheet | /mml/api/v1/flowsheet
+| 処方箋 | simplePrescription | /mml/api/v1/prescription
+| 注射記録 | simpleInjection | /mml/api/v1/injection
+| 透析記録 | 開発中 | /mml/api/v1/hemodialysis
 
 その他のデータ形式
  * 記載者（責任医師等）　simpleCreator
