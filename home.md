@@ -24,10 +24,10 @@
 
 ### コンテンツ
 
-1. [API 使用手順](https://github.com/mbot-dev/1000_builder/wiki/usage)
+1. [API 使用手順](https://github.com/mbot-dev/1000_builder/wiki/usage-guide)
 2. [API 一覧](https://github.com/mbot-dev/1000_builder/wiki/api-list)
 3. [アクセス・トークン](https://github.com/mbot-dev/1000_builder/wiki/token)
-4. [開発の手順](https://github.com/mbot-dev/1000_builder/wiki/development)
+4. [開発の手順](https://github.com/mbot-dev/1000_builder/wiki/development-guide)
 5. サンプルコード
  1. [共通操作（アクセス・トークン取得、コンポジションPOST）](https://github.com/mbot-dev/1000_builder/wiki/sample-common)
  2. 患者情報
