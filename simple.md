@@ -24,12 +24,12 @@
 
 ### コンテンツ
 
-1. [API 使用手順](https://github.com/mbot-dev/1000_builder/wiki/simple/usage)
-2. [API 一覧](https://github.com/mbot-dev/1000_builder/wiki/simple/api-list)
-3. [アクセス・トークン](https://github.com/mbot-dev/1000_builder/wiki/simple/token)
-4. [開発の手順](https://github.com/mbot-dev/1000_builder/wiki/simple/development)
+1. [API 使用手順](https://github.com/mbot-dev/1000_builder/wiki/usage)
+2. [API 一覧](https://github.com/mbot-dev/1000_builder/wiki/api-list)
+3. [アクセス・トークン](https://github.com/mbot-dev/1000_builder/wiki/token)
+4. [開発の手順](https://github.com/mbot-dev/1000_builder/wiki/development)
 5. サンプルコード
- 1. [共通操作（アクセス・トークン取得、コンポジションPOST）](https://github.com/mbot-dev/1000_builder/wiki/simple/sample-common)
+ 1. [共通操作（アクセス・トークン取得、コンポジションPOST）](https://github.com/mbot-dev/1000_builder/wiki/sample-common)
  2. 患者情報
  3. 健康保険情報
  4. 診断履歴
@@ -47,6 +47,6 @@
  16. 処方箋
  17. 注射記録
  18. 透析記録
-6. [データ形式一覧](https://github.com/mbot-dev/1000_builder/wiki/simple/data-format)
-7. [注意を要する属性設定](https://github.com/mbot-dev/1000_builder/wiki/simple/attribute-setting)
-8. [MML テーブル一覧](https://github.com/mbot-dev/1000_builder/wiki/simple/mml-table)
+6. [データ形式一覧](https://github.com/mbot-dev/1000_builder/wiki/data-format)
+7. [注意を要する属性設定](https://github.com/mbot-dev/1000_builder/wiki/attribute-setting)
+8. [MML テーブル一覧](https://github.com/mbot-dev/1000_builder/wiki/mml-table)
