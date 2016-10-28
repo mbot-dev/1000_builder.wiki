@@ -1,4 +1,4 @@
-[ホーム](https://github.com/mbot-dev/1000_builder/wiki/simple)  
+[ホーム](https://github.com/mbot-dev/1000_builder/wiki/home)  
  1. [API 使用手順](https://github.com/mbot-dev/1000_builder/wiki/usage-guide)
  2. [API 一覧](https://github.com/mbot-dev/1000_builder/wiki/api-list)
  3. [アクセス・トークン](https://github.com/mbot-dev/1000_builder/wiki/token)
