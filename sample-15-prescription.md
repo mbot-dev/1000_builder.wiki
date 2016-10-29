@@ -8,8 +8,44 @@
 ```JavaScript
 // 処方箋
 var simplePrescription = {
-
+    medication: []                                  // 処方の配列
 };
+
+// 処方
+var med = {
+    issuedTo: 'external',                           // 院外処方: external 院内処方: internal
+    medicine: 'マーズレン S 顆粒',                    // 処方薬
+    medicineCode: '612320261',                      // 処方薬のコード
+    medicineCodeSystem: 'YJ',                       // コード体系
+    dose: 1,                                        // 1回の量
+    doseUnit: 'g',                                  // 単位
+    frequencyPerDay: 2,                             // 1日の内服回数
+    startDate: startDate,                           // 服薬開始日 YYYY-MM-DD
+    duration: 'P30D',                                 // 7日分 ToDo
+    instruction: '内服2回 朝夜食後に',                 // 用法
+    PRN: false,                                     // 頓用=false
+    brandSubstitutionPermitted: true,               // ジェネリック可
+    longTerm: false                                 // 臨時処方
+};
+simplePrescription.medication.push(med);                        // 配列へ格納
+
+// 処方
+med = {
+    issuedTo: 'external',                           // 院外処方: external 院内処方: internal
+    medicine: 'メトリジン錠 2 mg',                    // 処方薬
+    medicineCode: '612160027',                      // 処方薬のコード
+    medicineCodeSystem: 'YJ',                       // コード体系
+    dose: 2,                                        // 1回の量
+    doseUnit: '錠',                                 // 単位
+    frequencyPerDay: 2,                             // 1日の内服回数
+    startDate: startDate,                           // 服薬開始日
+    duration: 'P30D',                                 // 14日分 ToDo
+    instruction: '内服2回 朝夜食後に',                 // 用法
+    PRN: false,                                     // 頓用=false
+    brandSubstitutionPermitted: false,              // ジェネリック不可
+    longTerm: true                                  // 長期処方
+};
+simplePrescription.medication.push(med);                        // 配列へ格納
 
 // コンポジション
 var simpleComposition = {                               // コンテナ
