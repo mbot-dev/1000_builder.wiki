@@ -18,7 +18,7 @@
 | 体温表 | simpleFlowSheet | /mml/api/v1/flowsheet |
 | 処方箋 | simplePrescription | /mml/api/v1/prescription |
 | 注射記録 | simpleInjection | /mml/api/v1/injection |
-| 透析記録 | 開発中 | /mml/api/v1/hemodialysis |
+| 透析記録 | simpleHemodialysis | /mml/api/v1/hemodialysis |
 
 
 上記以外の重要なデータ形式
