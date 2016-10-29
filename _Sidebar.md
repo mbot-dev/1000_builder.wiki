@@ -20,7 +20,7 @@
   - [バイタルサイン](https://github.com/mbot-dev/1000_builder/wiki/sample-13-vitalsign)
   - [体温表](https://github.com/mbot-dev/1000_builder/wiki/sample-14-flowsheet)
   - [処方箋](https://github.com/mbot-dev/1000_builder/wiki/sample-15-prescription)
-  - [注射記録](https://github.com/mbot-dev/1000_builder/wiki/sample-16-injetion)
+  - [注射記録](https://github.com/mbot-dev/1000_builder/wiki/sample-16-injection)
   - [透析記録](https://github.com/mbot-dev/1000_builder/wiki/sample-17-hemodialysis)
  6. [データ形式一覧](https://github.com/mbot-dev/1000_builder/wiki/data-format)
  7. [注意を要する属性設定](https://github.com/mbot-dev/1000_builder/wiki/attribute-setting)
