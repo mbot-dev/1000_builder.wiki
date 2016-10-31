@@ -4,16 +4,16 @@
 | -------- | ------------ |
 | simpleBaseClinic | /mml/api/v1/baseClinic |
 
+
 ```JavaScript
+
 // 基礎的診療情報
 var simpleBaseClinic = {                                 // 基礎的診療情報
     allergy: [],                                         // アレルギー情報 ? [allergyItem]
-    bloodtype: {
-        abo: 'a',                                        // ABO 式血液型 MML0018
-        rh: 'rhD+'                                       // Rho(D) 式血液型 ? MML0019
-    }
-    infection: []                                        // 感染性情報 ? [infectionItem]
+    bloodtype: {},                                       // 血液型 ?
+    // infection: []                                     // 感染性情報 ? [infectionItem]
 };
+
 
 // アレルギー項目
 var allergyItem = {
@@ -22,7 +22,21 @@ var allergyItem = {
     identifiedDate: 'since almost 20 years ago',         // アレルギー同定日 ?
     memo: 'no reaction to shrimp'                        // アレルギーメモ ?
 };
-simpleBaseClinic.allergy.push(allergyItem);
+simpleBaseClinic.allergy.push(allergyItem);              // 配列へ追加
+
+// アレルギーに関して，特記事項がない場合
+/*var allergyItem = {
+    factor: 'nothing',
+    memo: 'non-contributory'
+};*/
+
+
+// 血液型
+simpleBaseClinic.bloodtype = {
+    abo: 'a',                                           // ABO 式血液型 MML0018
+    rh: 'rhD+'                                          // Rho(D) 式血液型 ? MML0019
+};
+
 
 // コンポジション
 var simpleComposition = {                               // コンテナ

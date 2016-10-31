@@ -1,15 +1,80 @@
-#### 5-0. サンプルプログラム 共通操作
+#### 5-0. サンプルプログラム 共通項目
 
+
+#### 5-0.1 共通オブジェクト
+```JavaScript
+
+// UUID
+// OSや実装言語に用意されている関数を利用して生成 下記は例
+var uuid = '570818C7-E921-469E-802C-3EE03DDD3EAB';
+
+
+// カルテ（記録）の確定日時
+// カルテの保存日時等を YYYY-MM-DD'T'HH:mm:ss でフォーマット
+var confirmDate = '2016-11-01T13:33:50';               // 日付と時間の間は T
+
+
+// 患者
+var simplePatient = {
+    id: '0516',                                        // 患者ID（病院内で発番されているID）
+    facilityId: '1.2.840.114319.5.1000.1.26.1',        // 病院のID（プロジェクトから指定される）
+    kanjiName: '宮田 奈々',                             // 漢字の氏名
+    kanaName: 'ミヤタ ナナ',                             // カナの氏名
+    gender: 'female',                                  // 性別 (女:female 男:male その他:other 不明:unknown)
+    dateOfBirth: '1994-11-26'                          // 生年月日 YYYY-MM-DD 形式
+};
+
+
+// 医師、責任医師、主治医
+var simpleCreator = {
+    id: '201605',                                      // 医師のID（病院内で発番されているID）
+    kanjiName: '青山 慶二',                             // 漢字の医師名
+    facilityId: '1.2.840.114319.5.1000.1.26.1',        // 病院のID（プロジェクトから指定される）
+    facilityName: 'シルク内科',                          // 病院名
+    facilityZipCode: '231-0023',                       // 病院郵便番号
+    facilityAddress: '横浜市中区山下町1番地 8-9-01',      // 病院住所
+    facilityPhone: '045-571-6572'                      // 病院電話番号
+};
+
+
+// アクセス権
+var simpleRight = {
+    patient: 'read',                                    // 患者は参照できる
+    creator: 'all',                                     // 診察した病院は全ての権限を有する
+    experience: 'read'                                  // 診療歴のある病院は参照できる
+};
+
+
+// ファイルの内容をBase64に変換
+function fileAsBase64 (filename) {
+    // パス
+    var path = '/some directory/' + filename;
+    // ファイルをバイナリーデータとしてで読み込む
+    var binary = fs.readFileSync(path);
+
+    // Base64でエンコードしてリターンする
+    // URL セーフにしない
+    // 76文字ごとの改行は入れない
+    return new Buffer(binary).toString('base64');
+};
+```
+
+
+#### 5-0.2 アクセス・トークン取得、simpleCompositionをPOST
 ```JavaScript
 // Access Tokenを保存しておくグローバル変数
 var accessToken = null;
+
 
 // Access Tokenが失効するとPOSTに失敗する。
 // 再取得後にPOSTするためにコンポジヨンを保存しておくキュー（配列等）
 var queue = [];
 
+
 //------------------------------------------------------------------
-// #3 アクセス・トークンを取得する
+// アクセス・トークンを取得する
+// 取得後 グローバル変数accessTokenに保存する
+// キューに残っているsimpleCompositionをPOSTする
 //------------------------------------------------------------------
 var getAccessToken = function () {
 
@@ -85,10 +150,12 @@ var getAccessToken = function () {
     }
     xhr.send(postString);
 };
-//------------------------------------------------------------------
-// #4 simpleCompositionをポストする
+
+//------------------------------------------------------------------------
+// accessTokenをヘッダーにセットし、simpleCompositionをポストする
+// accessTokenが失効していたらsimpleCompositionをキューへ保存し、トークンを再取得する
 // url: APIのエンドポイント　例）処方の場合 /mml/api/v1/prescription
-//------------------------------------------------------------------
+//------------------------------------------------------------------------
 var post = function (url, simpleComposition) {
 
     var xhr = new XMLHttpRequest();

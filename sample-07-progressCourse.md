@@ -11,6 +11,7 @@ var simpleProgressCourse = {
 
 };
 
+
 // コンポジション
 var simpleComposition = {                               // コンテナ
     context: {                                          // context: 処方箋が発行された時の文脈となる情報

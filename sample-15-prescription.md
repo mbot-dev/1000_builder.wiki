@@ -6,13 +6,19 @@
 
 
 ```JavaScript
+
 // 処方箋
 var simplePrescription = {
     medication: []                                  // 処方の配列
 };
 
-// 処方
-var med = {
+
+// 服薬開始日
+var startDate = '2016-11-01';
+
+
+// 処方1
+var med1 = {
     issuedTo: 'external',                           // 院外処方: external 院内処方: internal
     medicine: 'マーズレン S 顆粒',                    // 処方薬
     medicineCode: '612320261',                      // 処方薬のコード
@@ -27,10 +33,9 @@ var med = {
     brandSubstitutionPermitted: true,               // ジェネリック可
     longTerm: false                                 // 臨時処方
 };
-simplePrescription.medication.push(med);                        // 配列へ格納
 
-// 処方
-med = {
+// 処方2
+var med2 = {
     issuedTo: 'external',                           // 院外処方: external 院内処方: internal
     medicine: 'メトリジン錠 2 mg',                    // 処方薬
     medicineCode: '612160027',                      // 処方薬のコード
@@ -45,7 +50,10 @@ med = {
     brandSubstitutionPermitted: false,              // ジェネリック不可
     longTerm: true                                  // 長期処方
 };
-simplePrescription.medication.push(med);                        // 配列へ格納
+// 配列へ追加
+simplePrescription.medication.push(med1);           // 配列へ追加
+simplePrescription.medication.push(med2);           // 配列へ追加
+
 
 // コンポジション
 var simpleComposition = {                               // コンテナ

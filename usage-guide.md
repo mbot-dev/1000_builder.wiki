@@ -14,7 +14,7 @@
 
 以下、JavaScriptによるサンプルコードを示す。また氏名は[なんちゃって個人情報](http://kazina.com/dummy/)を使用している。
 
-#### (1) 対象となる情報をJSONで表す
+#### 1-1. 対象となる情報をJSONで表す
 ```JavaScript
 
 // 対象患者
@@ -54,7 +54,7 @@ var simplePrescription = {
 };
 ```
 
-#### (2) アクセス権設定
+#### 1-2. アクセス権設定
  * アクセス権とは、千年カルテに送信されたデータの、参照、修正、削除権限のことである。
  * 権限は、患者、診察した病院、診療歴のある病院（患者が受診したことのある病院）について設定する。
 
@@ -66,14 +66,14 @@ var simpleRight = {
 };
 ```
 
-#### (3) コンポジションにセットする
+#### 1-3. コンポジションにセットする
  * コンポジションは情報のコンテナの役目を担うもので、MML/openEHRのトップ構造である。
 
 ```JavaScript
 var simpleComposition = {                               // POSTする際のコンテナ
     context: {                                          // context: 処方箋が発行された時の文脈となる情報
         uuid: '570818C7-E921-469E-802C-3EE03DDD3EAB',   // コンポジションを一意に識別するための UUID（値は例）
-        confirmDate: '2016-11-01',                      // 確定日時 YYYY-MM-DDTHH:mm:ss
+        confirmDate: '2016-11-01T13:33:50',             // カルテの確定日時 YYYY-MM-DDTHH:mm:ss
         patient: simplePatient,                         // 対象患者
         creator: simpleCreator,                         // 担当医師
         accessRight: simpleRight                        // アクセス権
@@ -88,14 +88,14 @@ var simpleComposition = {                               // POSTする際のコ�
 * 臨床データ（content)に処方箋をセットする
 
 
-#### (4) アクセス・トークンを取得する
+#### 1-4. アクセス・トークンを取得する
  * APIは保護されており、有効なアクセス・トークンを持つリクエストのみが通過できる。
  * プロジェクトから支給されたConsumer KeyとSecret keyでHTTP Basic認証を受ける。
  * その時、ボディに grant_type=client_credentials をBase64でエンコードした値をセットしてリクエストする。
  * 認証に成功するとアクセス・トークンが発行される。これを保存し、次のPOSTで使用する。
 
 
-#### (5) POST
+#### 1-5. POST
  * 取得したアクセス・トークンをHTTPヘッダーにセットする。
  * コンポジションをAPIが規定するエンドポイントにPOSTする。
  * アクセス・トークンは有効期間が設定されている。そのため、
@@ -109,12 +109,16 @@ var simpleComposition = {                               // POSTする際のコ�
 // Access Tokenを保存しておくグローバル変数
 var accessToken = null;
 
+
 // Access Tokenが失効するとPOSTに失敗する。
 // 再取得後にPOSTするためにコンポジヨンを保存しておくキュー（配列等）
 var queue = [];
 
+
 //------------------------------------------------------------------
-// #3 アクセス・トークンを取得する
+// アクセス・トークンを取得する
+// 取得後 グローバル変数accessTokenに保存する
+// キューに残っているsimpleCompositionをPOSTする
 //------------------------------------------------------------------
 var getAccessToken = function () {
 
@@ -190,10 +194,12 @@ var getAccessToken = function () {
     }
     xhr.send(postString);
 };
-//------------------------------------------------------------------
-// #4 simpleCompositionをポストする
+
+//--------------------------------------------------------------------------
+// accessTokenをヘッダーにセットし、simpleCompositionをポストする
+// accessTokenが失効していたらsimpleCompositionをキューへ保存し、トークンを再取得する
 // url: APIのエンドポイント　例）処方の場合 /mml/api/v1/prescription
-//------------------------------------------------------------------
+//--------------------------------------------------------------------------
 var post = function (url, simpleComposition) {
 
     var xhr = new XMLHttpRequest();

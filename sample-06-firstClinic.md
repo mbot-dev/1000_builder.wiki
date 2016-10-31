@@ -6,14 +6,16 @@
 
 
 ```JavaScript
+
 // 初診時特有情報
-var firstClinic = {
+var simpleFirstClinic = {
     familyHistory: [],                                      // 家族歴情報 ? [familyHistoryItem]
     childhood: {},                                          // 小児期情報 ?
     pastHistory: [],                                        // 既往歴情報 ? [pastHistoryItem]
-    chiefComplaints: '頭痛',                                 // 主訴 ?
-    presentIllnessNotes: '2週間前より一日に数回側頭部から頭頂部にかけてのずきずきする痛みがあり。' // 現病歴自由記載 ?
+    chiefComplaints: '',                                    // 主訴 ?
+    presentIllnessNotes: ''                                 // 現病歴自由記載 ?
 };
+
 
 // 家族歴項目
 var familyHistoryItem = {
@@ -27,10 +29,11 @@ var familyHistoryItem = {
     },
     age: 'P40Y'                                             // 家族の疾患時年齢 ?
 };
-firstClinic.familyHistory.push(familyHistoryItem);
+simpleFirstClinic.familyHistory.push(familyHistoryItem);    // 配列へ追加
+
 
 // 小児期情報
-var childhood = {                                           // 出生時情報
+simpleFirstClinic.childhood = {                             // 出生時情報
     birthInfo: {
         deliveryWeeks: 'P40W',                              // 分娩時週数 ? PnW
         deliveryMethod: 'cesarean section',                 // 分娩方法 ?
@@ -40,36 +43,46 @@ var childhood = {                                           // 出生時情報
     vaccination: []                                         // 予防接種情報 ? [vaccinationItem]
 };
 
-// 予防接種項目
+
+// 予防接種項目1
 var vaccinationItem1 = {
     vaccine: 'polio',                                       // 接種ワクチン名
     injected: 'true',                                       // 実施状態．true：ワクチン接種，false：接種せず
     age: 'P6M',                                             // 接種時年齢 ? PnYnM 1歳6ヶ月=P1Y6M
     memo: 'first administration'                            // 実施時メモ ?
 };
-// 予防接種項目
+// 予防接種項目2
 var vaccinationItem2 = {
     vaccine: 'polio',                                       // 接種ワクチン名
     injected: 'true',                                       // 実施状態．true：ワクチン接種，false：接種せず
     age: 'P1Y6M',                                           // 接種時年齢 ? PnYnM 1歳6ヶ月=P1Y6M
     memo: 'second administration'                           // 実施時メモ ?
 };
-childhood.vaccination.push(vaccinationItem1);
-childhood.vaccination.push(vaccinationItem2);
-firstClinic.childhood = childhood;
+simpleFirstClinic.childhood.vaccination.push(vaccinationItem1);     // 配列へ追加
+simpleFirstClinic.childhood.vaccination.push(vaccinationItem2);     // 配列へ追加
 
-// 既往歴項目
+
+// 既往歴項目1
 var pastHistoryItem1 = {
     timeExpression: '6 years old',                          // 時間表現
     eventExpression: 'appendectomy'                         // 時間表現に対応するイベント表現 ? [string]
 };
-// 既往歴項目
+// 既往歴項目2
 var pastHistoryItem2 = {
     timeExpression: '5 years ago (1994)',                   // 時間表現
     eventExpression: 'hypertension'                         // 時間表現に対応するイベント表現 ? [string]
 };
-firstClinic.pastHistory.push(pastHistoryItem1);
-firstClinic.pastHistory.push(pastHistoryItem2);
+simpleFirstClinic.pastHistory.push(pastHistoryItem1);       // 配列へ追加        
+simpleFirstClinic.pastHistory.push(pastHistoryItem2);       // 配列へ追加
+
+
+// 主訴
+simpleFirstClinic.chiefComplaints = '頭痛';
+
+
+// 現病歴
+simpleFirstClinic.presentIllnessNotes = '2週間前より一日に数回側頭部から頭頂部にかけてのずきずきする痛みがあり。';
+
 
 // コンポジション
 var simpleComposition = {                               // コンテナ

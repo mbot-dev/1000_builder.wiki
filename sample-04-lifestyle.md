@@ -6,6 +6,7 @@
 
 
 ```JavaScript
+
 // 生活習慣
 var simpleLifestyle = {
     occupation: '会社員',                                // 職業 ?
@@ -13,6 +14,7 @@ var simpleLifestyle = {
     alcohol: 'ビール 350ml/day',                         // アルコール ?
     other: 'ウォーキング'                                 // その他の生活習慣
 };
+
 
 // コンポジション
 var simpleComposition = {                               // コンテナ

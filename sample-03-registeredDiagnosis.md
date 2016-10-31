@@ -7,11 +7,14 @@
  * １病名１コンポジション
 
 ```JavaScript
+
 // 疾患開始日
 var dateOfOnset = '2016-07-01';
 
+
 // 疾患終了日
 var dateOfRemission = '2016-11-01';
+
 
 // 診断履歴
 var simpleDiagnosis = {
@@ -23,6 +26,7 @@ var simpleDiagnosis = {
     dateOfRemission: dateOfRemission,                   // 疾患終了日 ? YYYY-MM-DD 形式
     outcome: 'fullyRecovered'                           // 転帰 ? MML0016を使用
 };
+
 
 // コンポジション
 var simpleComposition = {                               // コンテナ

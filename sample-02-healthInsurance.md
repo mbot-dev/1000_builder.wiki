@@ -6,6 +6,7 @@
 
 
 ```JavaScript
+
 // 健康保険（主保険）
 var simpleHealthInsurance = {
     countryType: 'JPN',                             // 国コード ?
@@ -22,6 +23,7 @@ var simpleHealthInsurance = {
     publicInsurance: []                             // 公費負担医療情報 [publicInsuranceItem]  ?
 };
 
+
 // 公費
 var publicItem = {
     priority: '1',                                   // 優先順位
@@ -36,6 +38,7 @@ var publicItem = {
 
 // 主保険に公費を追加
 simpleHealthInsurance.publicInsurance.push(publicItem);
+
 
 // コンポジション
 var simpleComposition = {                               // コンテナ

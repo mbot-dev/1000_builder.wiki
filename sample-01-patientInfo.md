@@ -6,6 +6,7 @@
 
 
 ```JavaScript
+
 // 患者情報
 var simplePatient = {
     id: '0516',                                        // 施設(病院)内で発番されている患者Id
@@ -22,6 +23,7 @@ var simplePatient = {
     mobile: '090-2710-1564',                           // モバイル
     email: 'miyata_nana@example.com'                   // 電子メール オプション
 };
+
 
 // コンポジション
 var simpleComposition = {                               // コンテナ
