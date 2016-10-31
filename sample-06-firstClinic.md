@@ -11,7 +11,7 @@
 var simpleFirstClinic = {
     familyHistory: [],                                      // 家族歴情報 ? [familyHistoryItem]
     childhood: {},                                          // 小児期情報 ?
-    pastHistory: [],                                        // 既往歴情報 ? [pastHistoryItem]
+    pastHistory: {},                                        // 既往歴情報 ?
     chiefComplaints: '',                                    // 主訴 ?
     presentIllnessNotes: ''                                 // 現病歴自由記載 ?
 };
@@ -62,6 +62,12 @@ simpleFirstClinic.childhood.vaccination.push(vaccinationItem1);     // 配列へ
 simpleFirstClinic.childhood.vaccination.push(vaccinationItem2);     // 配列へ追加
 
 
+// 既往歴 フリーノートか時間表現併用の選択
+simpleFirstClinic.pastHistory = {                           // 既往歴情報
+    // freeNotes: '',                                       // フリーノート choice
+    pastHistoryItem: []                                     // 時間表現併用 choice
+};
+
 // 既往歴項目1
 var pastHistoryItem1 = {
     timeExpression: '6 years old',                          // 時間表現
@@ -72,8 +78,8 @@ var pastHistoryItem2 = {
     timeExpression: '5 years ago (1994)',                   // 時間表現
     eventExpression: 'hypertension'                         // 時間表現に対応するイベント表現 ? [string]
 };
-simpleFirstClinic.pastHistory.push(pastHistoryItem1);       // 配列へ追加        
-simpleFirstClinic.pastHistory.push(pastHistoryItem2);       // 配列へ追加
+simpleFirstClinic.pastHistory.pastHistoryItem.push(pastHistoryItem1);       // 配列へ追加        
+simpleFirstClinic.pastHistory.pastHistoryItem.push(pastHistoryItem2);       // 配列へ追加
 
 
 // 主訴
