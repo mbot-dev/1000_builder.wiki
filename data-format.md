@@ -361,7 +361,7 @@ var relatedDoc = {
 var simpleTest = {
     context: {                                  // 検査を実施した時の文脈
         issuedId: '',                           // 検査依頼ID
-        œ: '',                                  // 受付日時 YYYY-MM-DDTHH:mm:ss 形式
+        issuedTime: '',                         // 受付日時 YYYY-MM-DDTHH:mm:ss 形式
         resultIssued: '',                       // 報告日時 YYYY-MM-DDTHH:mm:ss 形式
         resultStatus: '',                       // 報告状態 最終報告または検査中
         resultStatusCode: '',                   // 報告状態コード  検査中:mid  最終報告:final
