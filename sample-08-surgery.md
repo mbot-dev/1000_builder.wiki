@@ -6,10 +6,12 @@
 
 
 ```JavaScript
+
 // 手術記録
 var simpleSurgery = {
     surgeryItem: []                                     // [surgeryItem]
 };
+
 
 // 手術記録項目
 var surgeryItem = {
@@ -32,6 +34,7 @@ var surgeryItem = {
 };
 simpleSurgery.surgeryItem.push(surgeryItem);
 
+
 // 傷病名
 var diagnosis = {
     diagnosis: 'Lung cancer',                           // 疾患名
@@ -39,40 +42,47 @@ var diagnosis = {
     system: 'ICD10',                                    // 疾患コード体系名
     category: 'mainDiagnosis'
 };
+// 配列へ追加
 surgeryItem.surgicalDiagnosis.push(diagnosis);
 
-// 手術法
+
+// 手術法1
 var procedureItem1 = {
     operation: 'coronary artery bypass grafting'       // 手術法
 };
-// 手術法
+// 手術法2
 var procedureItem2 = {
     operation: 'cardio-pulmonary bypass'               // 手術法
 };
+// 配列へ追加
 surgeryItem.surgicalProcedure.push(procedureItem1);
 surgeryItem.surgicalProcedure.push(procedureItem2);
 
-// 手術スタッフ
+
+// 手術スタッフ1
 var staff = {
     staffInfo: simpleCreator                            // スタッフ 情報 simpleCreator -> [mmlPsi:PersonalizedInfo]
 };
 surgeryItem.surgicalStaffs.push(staff);
 
-// 麻酔法
+
+// 麻酔法1
 var titleItem1 = {                                       // 分割された手術要素名
     title: 'general anesthesia'
 };
-// 麻酔法
+// 麻酔法2
 var titleItem2 = {                                       // 分割された手術要素名
     title: 'tracheal intubation'
 };
-// 麻酔法
+// 麻酔法3
 var titleItem3 = {                                       // 分割された手術要素名
     title: 'G+O+Ethrane'
 };
+// 配列へ追加
 surgeryItem.anesthesiaProcedure.push(titleItem1);
 surgeryItem.anesthesiaProcedure.push(titleItem2);
 surgeryItem.anesthesiaProcedure.push(titleItem3);
+
 
 // 麻酔医
 var simpleAnesthesiologist = {
@@ -80,14 +90,11 @@ var simpleAnesthesiologist = {
     kanjiName: '鈴木 涼介',                             // 医師名
     prefix: 'Professor',                               // 肩書き等 オプション
     degree: 'MD/PhD',                                  // 学位 オプション
-    facilityId: '1.2.840.114319.5.1000.1.26.1',        // 医療連携等のために施設に振られているId
+    facilityId: '1.2.840.114319.5.1000.1.26.1',        // プロジェクトから発番された医療機関Id
     facilityName: 'シルク内科',                          // 施設名
     facilityZipCode: '231-0023',                       // 施設郵便番号
     facilityAddress: '横浜市中区山下町1番地 8-9-01',       // 施設住所
     facilityPhone: '045-571-6572',                     // 施設電話番号
-    departmentId: '01',                                // 医科用:MML0028 歯科用:MML0030 から選ぶ
-    departmentIdType: 'facility',                      // 医科用の診療科コード:medical 歯科用の診療科コード:dental を指定 MML0029(medical|dental|facility)から選ぶ
-    departmentName: '第一内科',                         // 診療科名
     license: 'doctor'                                  // 医療資格 MML0026から選ぶ
 };
 var staff2 = {
@@ -95,8 +102,10 @@ var staff2 = {
 };
 surgeryItem.anesthesiologists.push(staff2);
 
+
 // 外部参照
 surgeryItem.referenceInfo = imageExtRef();
+
 
 // コンポジション
 var simpleComposition = {                               // コンテナ
