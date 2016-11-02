@@ -36,7 +36,7 @@ simpleSummary.context.end = '1999-08-31';
 var inPatientItem = {                                       // 個々の入院暦
     admission: {},                                          // 入院
     discharge: {}                                           // 退院
-    // staffs: [],                                          // ? [staffInfo]
+    // staffs: [],                                          // ? [staffInfo] このサンプルでは使用しない
 };
 // 入院情報
 inPatientItem.admission = {                                 // 入院
@@ -70,17 +70,23 @@ simpleSummary.history = 'On a background of good health, the patient noted the o
 
 // 入院時理学所見
 simpleSummary.physicalExam = {
-    value: 'Physical findings were essentially normal except for the blood pressure which was 160/100. Heart sounds were clear and rhythm was regular without audible murmurs or friction sounds.',
-    extRef: [pdfExtRef()]
+    value: 'Physical findings were essentially normal except for the blood pressure which was 160/100. Heart sounds were clear and rhythm was regular without audible murmurs or friction sounds.'
+    // extRef: []       // 外部参照 必要なら追加
 };
 
 
 // 経過および治療項目
 var clinicalRecord = {
     date: '1999-08-27',                                               // イベント発生日時
-    recode: 'Emergency coronary angiography was carried out.',
-    extRef: [pdfExtRef()],                                            // 外部参照 オプション
-    // relatedDoc: []                                                 // 関連文書 オプション Not supported
+    recode: 'Emergency coronary angiography was carried out. Three vessels (LAD, #9, #12) were involved.'
+    extRef: [                                                         // 外部参照 ?
+        contentType: 'image/jpeg',
+        medicalRole: 'angioGraphy',
+        title: 'Preoperative coronary angiography',
+        href: 'surgicalFigure003.jpg',
+        base64: fileAsBase64('')
+    ]                                                        
+    // relatedDoc: []                                                 // 関連文書 ? このバージョンではサポートしていない
 };
 // 関連文書 Not supported
 // clinicalRecord.relatedDoc.push({
@@ -92,8 +98,8 @@ simpleSummary.clinicalCourse.push(clinicalRecord);
 
 // 退院時所見
 simpleSummary.dischargeFindings = {
-    value: 'Symptoms free, no wound infection.',                      // mixed=true extRef *
-    extRef: [pdfExtRef()]
+    value: 'Symptoms free, no wound infection.'                      // mixed=true extRef *
+    // extRef: []                                                    // 外部参照 ? 必要なら追加
 };
 
 
@@ -118,16 +124,28 @@ simpleSummary.medication = {
 
 
 // 検査結果項目1
-var testResult1 = {                                          // 個々の検査結果
+var testResult1 = {                                         // 個々の検査結果
     date: '1999-08-31',
     testResult: 'Labo findings on discharge',
-    extRef: [pdfExtRef()]
+    extRef: [{                                              // 外部参照 ?
+        contentType: 'APPLICATION/HL72.3-HL7ER2.3',
+        medicalRole: 'laboratoryTest',
+        title: 'Blood chemistry data on discharge',
+        href: 'prescription004.HL7',
+        base64: fieAsBase64('prescription004.HL7')
+    }]
 };
 // 検査結果項目2
 var testResult2 = {                                          // 個々の検査結果
     date: '1999-08-31',
     testResult: 'ECG on discharge. No ST change and new Q wave was observed.',
-    extRef: [pdfExtRef()]
+    extRef: [{                                              // 外部参照 ?
+        contentType: 'image/jpeg',
+        medicalRole: 'ecg',
+        title: 'ECG on discharge',
+        href: 'exam004.jpg',
+        base64: fieAsBase64('exam004.jpg')
+    }]
 };
 // 配列へ追加
 simpleSummary.testResults.push(testResult1);
@@ -136,8 +154,8 @@ simpleSummary.testResults.push(testResult2);
 
 // 退院後治療方針
 simpleSummary.plan = {
-    value: 'Rehabilitation program and wound care will continue in the chronic hospital.',
-    extRef: [pdfExtRef()]
+    value: 'Rehabilitation program and wound care will continue in the chronic hospital.'
+    // extRef: []                                            // 外部参照 ? 必要なら追加
 };
 
 

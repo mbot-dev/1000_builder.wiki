@@ -104,7 +104,13 @@ surgeryItem.anesthesiologists.push(staff2);
 
 
 // 外部参照
-surgeryItem.referenceInfo = imageExtRef();
+surgeryItem.referenceInfo = {
+    contentType: 'image/jpeg',
+    medicalRole: 'surgicalFigure',
+    title: 'Skin incision',
+    href: 'surgicalFigure001.jpg',
+    base64: fileAsBase64('surgicalFigure001.jpg')
+};
 
 
 // コンポジション

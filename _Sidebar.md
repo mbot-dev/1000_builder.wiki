@@ -11,17 +11,17 @@
   - [生活習慣](https://github.com/mbot-dev/1000_builder/wiki/sample-04-lifestyle)
   - [基礎的診療情報](https://github.com/mbot-dev/1000_builder/wiki/sample-05-baseClinic)
   - [初診時特有情報](https://github.com/mbot-dev/1000_builder/wiki/sample-06-firstClinic)
-  - [経過記録](https://github.com/mbot-dev/1000_builder/wiki/sample-07-progressCourse)
+  - 経過記録
   - [手術記録](https://github.com/mbot-dev/1000_builder/wiki/sample-08-surgery)
   - [臨床サマリー](https://github.com/mbot-dev/1000_builder/wiki/sample-09-summary)
   - [検歴情報](https://github.com/mbot-dev/1000_builder/wiki/sample-10-test)
   - [報告書](https://github.com/mbot-dev/1000_builder/wiki/sample-11-report)
-  - [紹介状](https://github.com/mbot-dev/1000_builder/wiki/sample-12-referral)
+  - 紹介状
   - [バイタルサイン](https://github.com/mbot-dev/1000_builder/wiki/sample-13-vitalsign)
-  - [体温表](https://github.com/mbot-dev/1000_builder/wiki/sample-14-flowsheet)
+  - 体温表
   - [処方箋](https://github.com/mbot-dev/1000_builder/wiki/sample-15-prescription)
   - [注射記録](https://github.com/mbot-dev/1000_builder/wiki/sample-16-injection)
-  - [透析記録](https://github.com/mbot-dev/1000_builder/wiki/sample-17-hemodialysis)
+  - 透析記録
  6. [データ形式一覧](https://github.com/mbot-dev/1000_builder/wiki/data-format)
  7. [注意を要する属性設定](https://github.com/mbot-dev/1000_builder/wiki/attribute-setting)
  8. [MML テーブル一覧](https://github.com/mbot-dev/1000_builder/wiki/mml-table)
