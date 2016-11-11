@@ -8,27 +8,32 @@
 ```JavaScript
 
 // 生活習慣
-var simpleLifestyle = {
-    occupation: '会社員',                                // 職業 ?
-    tobacco: '吸わない',                                 // タバコ ?
-    alcohol: 'ビール 350ml/day',                         // アルコール ?
-    other: 'ウォーキング'                                 // その他の生活習慣
+var postLifestyle = function (callback) {
+
+    // simpleLifestyle
+    var simpleLifestyle = {
+        occupation: '会社員',
+        tobacco: '吸わない',
+        alcohol: 'ビール 350ml/day',
+        other: 'ウォーキング'
+    };
+
+    // コンポジションを生成する
+    var simpleComposition = {                   // POSTする simpleComposition
+        context: {                              // context: 注射された時の文脈
+            uuid: generateUUID(),               // UUID
+            confirmDate: confirmDate(),         // 確定日時 YYYY-MM-DDTHH:mm:ss
+            patient: simplePatient,             // 対象患者
+            creator: simpleCreator,             // 担当医師
+            accessRight: simpleRight            // アクセス権
+        },
+        content: [simpleLifestyle]              // content: 臨床データ=simpleLifestyle
+    };
+
+    // POST
+    post('lifestyle', simpleComposition, function (err, mml) {
+        // コールバック
+        callback(err, simpleComposition, mml);
+    });
 };
-
-
-// コンポジション
-var simpleComposition = {                               // コンテナ
-    context: {                                          // context: 処方箋が発行された時の文脈となる情報
-        uuid: uuid,                                     // コンポジションを一意に識別するための UUID（値は例）
-        confirmDate: confirmDate,                       // 確定日時 YYYY-MM-DDTHH:mm:ss
-        patient: simplePatient,                         // 対象患者
-        creator: simpleCreator,                         // 担当医師
-        accessRight: simpleRight                        // アクセス権
-    },
-    content: [simpleLifestyle]                          // content: [simpleLifestyle]
-};
-
-// POST
-post('/mml/api/v1/lifestyle', simpleComposition);
-
 ```
