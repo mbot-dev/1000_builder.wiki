@@ -6,14 +6,13 @@
 
 
 ```JavaScript
-
 // 基礎的診療情報
 var postBaseClinic = function (callback) {
 
     // simpleBaseClinic
     var simpleBaseClinic = {                                // 基礎的診療情報
         allergy: [],                                        // アレルギー情報 ? [allergyItem]
-        bloodtype: {},
+        bloodtype: {}
         // infection: []                                    // 感染性情報 ? [infectionItem]
     };
 
@@ -43,6 +42,13 @@ var postBaseClinic = function (callback) {
         },
         content: [simpleBaseClinic]             // content: 臨床データ=simpleBaseClinic
     };
+
+    //------------------------------------------------------------------
+    // 共通設定 患者とcreatorに自施設の情報を設定する
+    //------------------------------------------------------------------
+    simpleComposition.context.patient.facilityId = simpleFacility.id;
+    simpleComposition.context.creator.facility = simpleFacility;
+    //------------------------------------------------------------------
 
     // POST
     post('baseClinic', simpleComposition, function (err, mml) {
