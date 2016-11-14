@@ -194,7 +194,24 @@ var simpleOverseasPatient = {
 };
 ```
 
-#### 5-0.3 時間関係のユーティリティ
+#### 5-0.3 アクセス権
+```JavaScript
+//------------------------------------------------------------------------------
+// アクセス権
+// 患者、記載者施設（診察した病院）、診療歴のある病院（患者がかかった事がある病院）について設定する
+// プロジェクトでは下記の設定を推奨
+// これはデフォルトの設定で、アクセス権が定義されていない時は自動で設定される
+// 情報毎に、病院の意向、ポリシーを聞いて設定すること
+// 例）病名は患者には見せない、他は可 等
+//------------------------------------------------------------------------------
+var simpleRight = {
+    patient: 'read',                             // 患者のアクセス権 参照可能
+    creator: 'all',                              // 記載者施設と称すのアクセス権 参照、修正、削除が可能
+    experience: 'read'                           // 診療歴のある病院 参照可能
+};
+```
+
+#### 5-0.4 時間関係のユーティリティ
 ```JavaScript
 //------------------------------------------------------------------------------
 // 時間関係のユーティリティ
@@ -267,7 +284,7 @@ var confirmDate = function () {
 };
 ```
 
-#### 5-0.4 UUID
+#### 5-0.5 UUID
 ```JavaScript
 //------------------------------------------------------------------------------
 // UUID （Universary Unique Identifier）
@@ -284,7 +301,7 @@ var generateUUID = function () {
 };
 ```
 
-#### 5-0.5 外部参照ファイル
+#### 5-0.6 外部参照ファイル
 ```JavaScript
 //------------------------------------------------------------------------------
 // 外部参照ファイル
@@ -303,7 +320,7 @@ var fileAsBase64 = function (path) {
 };
 ```
 
-#### 5-0.6 アクセス・トークン取得、simpleCompositionをPOST
+#### 5-0.7 アクセス・トークン取得、simpleCompositionをPOST
 ```JavaScript
 //------------------------------------------------------------------------------
 // Access Tokenを保存しておく変数
@@ -448,12 +465,19 @@ var post = function (contentType, simpleComposition, callback) {
     };
     xhr.send(JSON.stringify(simpleComposition));
 };
+```
 
-
+#### 5-0.8 JSON-RPC 2.0
+```JavaScript
 //------------------------------------------------------------------------------
-// RPC バージョン
-// jsonRpcオブジェクトを/mml/rpc/v1へPOSTする
+// JSON-RPC 2.0 を使用してもPOSTできる
+// simpleCompositionのcontextにcontentTypeが設定されていることが必要
+// JSON-RPC形式にラップし/mml/rpc/v1へPOSTする
 //------------------------------------------------------------------------------
+// simpleComposition.context.contentType = 'prescription';
+// rpc(simpleComposition, function (err, mml) {
+    // callback(err, simpleComposition, mml);
+// });
 var rpc = function (simpleComposition, callback) {
 
     // JSON-RPC 2.0
