@@ -235,8 +235,8 @@ var post = function (url, simpleComposition) {
                 // response = 200
                 // responseからJSONを生成する
                 var parsed = JSON.parse(xhr.responseText);
-                // paresed.mml が結果の MML4.0
-                alert(parsed.mml);
+                // paresed.result.mml が結果の MML4.0
+                alert(parsed.result.mml);
 
             } else if (xhr.status > 399 && xhr.status < 500) {
                 // status = 400 | 401 の原因
