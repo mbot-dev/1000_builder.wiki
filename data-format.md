@@ -241,7 +241,7 @@ var pastHistoryItem = {
 #### 経過記録
 ```javascript
 var simpleProgressCource = {
-    content: '',                                // 自由記載（テキスト）
+    freeExpression: '',                         // 自由記載（テキスト　xhtml可） 構造化表記はこのバージョンではサポートしない
     extRef: []                                  // 外部参照 * [extRef]
 };
 ```
