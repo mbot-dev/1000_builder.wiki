@@ -497,7 +497,7 @@ var body = {
 // 検査所見記載
 var testNotes = {
     value: '',                                  // 検査所見
-    extRef] []                                  // 外部参照図 * [extRef]
+    extRef: []                                  // 外部参照図 * [extRef]
 };
 ```
 
@@ -511,17 +511,41 @@ var simpleReferral = {
     greeting: '',                               // 挨拶文 ?
     chiefComplaints: '',                        // 主訴
     clinicalDiagnosis: '',                      // 病名 ?
-    pastHistory: '',                            // 既往歴 ?
-    familyHistory: '',                          // 家族歴 ?
-    presentIllness: '',                         // 現病歴
-    testResults: '',                            // 検査結果 ?
+    pastHistory: {},                            // 既往歴 ?
+    familyHistory: {},                          // 家族歴 ?
+    presentIllness: {},                         // 現病歴
+    testResults: {},                            // 検査結果 ?
     clinicalCourse: '',                         // 治療経過 ?
     medication: {},                             // 現在の処方 ?
     referPurpose: '',                           // 紹介目的
-    remarks: '',                                // 備考 ?
+    remarks: {},                                // 備考 ?
     referToFacility: {},                        // 紹介先医療機関名
     referToPerson: {},                          // 紹介先医師 ? simpleCreator
     referToUnknownName: ''                      // 医師名を指定しない相手 ?
+};
+
+// 既往歴
+var pastHistory = {
+    value: '',                                  // 既往歴
+    extRef: []                                  // 外部参照図 * [extRef]
+};
+
+// 家族歴歴
+var familyHistory = {
+    value: '',                                  // 家族歴歴
+    extRef: []                                  // 外部参照図 * [extRef]
+};
+
+// 現病歴
+var presentIllness = {
+    value: '',                                  // 現病歴
+    extRef: []                                  // 外部参照図 * [extRef]
+};
+
+// 検査結果
+var testResults = {
+    value: '',                                  // 検査結果
+    extRef: []                                  // 外部参照図 * [extRef]
 };
 
 // 現在の処方
@@ -531,6 +555,12 @@ var medication = {
     simpleInjection: {},                        // simpleInjection
     extRef: []                                  // 外部参照 * [extRef]
 };
+
+// 備考
+var remarks: {                              
+    value: ''                                   // 備考
+    extRef: []                                  // 外部参照図 * [extRef]
+},
 
 // 紹介先医療機関名
 var referToFacility = {
