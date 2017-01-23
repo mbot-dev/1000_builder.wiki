@@ -7,7 +7,7 @@
 
 ```JavaScript
 // 経過記録
-var progressCourse = function (callback) {
+var postProgressCourse = function (callback) {
 
     // 経過記録
     var simpleProgressCourse = {

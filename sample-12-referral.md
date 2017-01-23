@@ -8,7 +8,7 @@
 ```JavaScript
 
 // 報告書
-var postReport = function (callback) {
+var postReferral = function (callback) {
 
     // 紹介状の対象患者 = simplePatient
     var patient = simplePatient;
