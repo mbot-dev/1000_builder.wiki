@@ -41,7 +41,7 @@
  - [臨床サマリー](https://github.com/mbot-dev/1000_builder/wiki/sample-09-summary)
  - [検歴情報](https://github.com/mbot-dev/1000_builder/wiki/sample-10-test)
  - [報告書](https://github.com/mbot-dev/1000_builder/wiki/sample-11-report)
- - 紹介状
+ - [紹介状](https://github.com/mbot-dev/1000_builder/wiki/sample-12-referral)
  - [バイタルサイン](https://github.com/mbot-dev/1000_builder/wiki/sample-13-vitalsign)
  - 体温表
  - [処方箋](https://github.com/mbot-dev/1000_builder/wiki/sample-15-prescription)

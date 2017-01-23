@@ -11,12 +11,12 @@
   - [生活習慣](https://github.com/mbot-dev/1000_builder/wiki/sample-04-lifestyle)
   - [基礎的診療情報](https://github.com/mbot-dev/1000_builder/wiki/sample-05-baseClinic)
   - [初診時特有情報](https://github.com/mbot-dev/1000_builder/wiki/sample-06-firstClinic)
-  - 経過記録
+  - [経過記録](https://github.com/mbot-dev/1000_builder/wiki/sample-07-progressCourse)
   - [手術記録](https://github.com/mbot-dev/1000_builder/wiki/sample-08-surgery)
   - [臨床サマリー](https://github.com/mbot-dev/1000_builder/wiki/sample-09-summary)
   - [検歴情報](https://github.com/mbot-dev/1000_builder/wiki/sample-10-test)
   - [報告書](https://github.com/mbot-dev/1000_builder/wiki/sample-11-report)
-  - 紹介状
+  - [紹介状](https://github.com/mbot-dev/1000_builder/wiki/sample-12-referral)
   - [バイタルサイン](https://github.com/mbot-dev/1000_builder/wiki/sample-13-vitalsign)
   - 体温表
   - [処方箋](https://github.com/mbot-dev/1000_builder/wiki/sample-15-prescription)
