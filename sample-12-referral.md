@@ -7,7 +7,7 @@
 
 ```JavaScript
 
-// 報告書
+// 紹介状
 var postReferral = function (callback) {
 
     // 紹介状の対象患者 = simplePatient
@@ -61,7 +61,7 @@ var postReferral = function (callback) {
 
     //------------------------------------------------------------------
     // 紹介状のタイトルと生成目的を設定する
-    // 紹介状の内容を示すタイトルを入力すること(企画書)
+    // 紹介状の内容を示すタイトルを入力すること(規格書)
     //------------------------------------------------------------------
     simpleComposition.context.title = '急性骨髄性白血病';       // ...
     simpleComposition.context.generationPurpose = 'consult';  // MML007
