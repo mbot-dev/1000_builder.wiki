@@ -461,7 +461,8 @@ var simpleItem = {
     up: '',                                     // 上限値
     out: '',                                    // フラグ
     memoCode: '',                               // メモコード ?
-    memo: ''                                    // メモ ?
+    memo: '',                                   // メモ ? 使用する場合は memoCode とセット
+    memoF: ''                                   // フリーメモ ?
 };
 ```
 
@@ -665,6 +666,7 @@ var simplePrescription = {
             duration: '',                       // 服薬期間　P数値Dで記述（オプション）
             instruction: '',                    // 用法（オプション）
             PRN: false,                         // 頓用の時true（オプション）
+            repetitions: 0,                     // 総投与回数。(頓用、外用などの場合) （オプション）              
             brandSubstitutionPermitted: false,  // ジェネリック可否 省略時は可とみなす（オプション）
             longTerm: false                     // 長期処方の時true（オプション）
         },
