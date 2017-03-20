@@ -596,57 +596,57 @@ var vitalItem {
 
 #### 体温表
 ```javascript
-var simpleFlowSheet = {
-    context: {},
-    VitalSignModule: [],                        // *
-    intake: [],                                 // *
-    bodilyOutput: [],                           // *
-    fsMemo: ''                                  // ?
+var simpleFlowSheet = {                         // 体温表モジュール
+    context: {},                                // 体温表が記録された環境についての情報を表す親エレメント
+    vitalSign: [],                              // バイタルサイン情報 *
+    intake: [],                                 // 水分や食事などの摂取状況に関する親エレメント *
+    bodilyOutput: [],                           // 体外に排泄されるものについて記録する親エレメント。尿、便以外にも胸水、腹水、体液、胆汁、その他の分泌物なども対処とする *
+    fsMemo: ''                                  // 体温表コメント、メモ。その他の体温表に記載する内容 ?
 };
 
 var context = {
-    facility: '',
-    facilityCode: '',
-    facilityCodeId: '',                         // ca | insurance | monbusho | JMARI
-    department: '',                             // ?
-    depCode: '',
-    depCodeId: '',
-    ward: '',                                   // ?
-    wardCode: '',
-    wardCodeId: '',
-    observer: '',                               // ?
-    obsCode: '',
-    obsCodeId: ''
+    facility: '',                               // 体温表を記録した施設
+    facilityCode: '',                           // 施設ID
+    facilityCodeId: '',                         // ID 体系 MML0027 ca | insurance | monbusho | JMARI
+    department: '',                             // 体温表を記録した部署 ?
+    depCode: '',                                // 部署コード
+    depCodeId: '',                              // MML0028
+    ward: '',                                   // 体温表を記録した病棟・場所 ?
+    wardCode: '',                               // 病棟・場所のコード
+    wardCodeId: '',                             // 用いたテーブル名
+    observer: '',                               // 体温表情報の観察者 ?
+    obsCode: '',                                // 観察者コード　ユーザー指定
+    obsCodeId: ''                               // 観察者コード体系
 };
 
-var intake = {
-    intakeType: '',
-    intakeVolume: '',                           // xs:decimal
-    intakeUnit: '',
-    intakePathway: '',
-    intakeStartTime: '',                        // xs:dateTime
-    intakeEndTime: '',                          // xs:dateTime
-    intakeMemo: ''
+var intake = {                                  // 水分や食事などの摂取状況に関する親エレメント
+    intakeType: '',                             // 摂取した食べ物・飲み物の種類 例：朝食(主)、昼食（副）、水分、経管栄養食など。 mmlFs01
+    intakeVolume: 0,                            // 摂取した食べ物・飲み物の量 ? xs:decimal
+    intakeUnit: '',                             // 摂取した食べ物・飲み物の単位。/10, ml, g, kcal, など ?
+    intakePathway: '',                          // 摂取経路。経口摂取、経管、IVH管理など ?
+    intakeStartTime: '',                        // 摂取開始時間。観察を開始した時間を記録する。開始、終了の別なく記録をする場合にはこちらに時間を記入する。? xs:dateTime
+    intakeEndTime: '',                          // 摂取終了時間 ? xs:dateTime
+    intakeMemo: ''                              // 摂取状況に関するコメント・メモ ?
 };
 
-var bodilyOutput = {
-    boType: '',
-    boVolume: '',                               // xs:decimal
-    boUnit: '',
-    boStatus: '',
-    boColor: '',
-    boPathway: '',
-    boStartTime: '',                            // xs:dateTime
-    boEndTime: '',                              // xs:dateTime
-    boFrequency: [],
-    boMemo: ''
+var bodilyOutput = {                            // 体外に排泄されるものについて記録する親エレメント。尿、便以外にも胸水、腹水、体液、胆汁、その他の分泌物なども対処とする
+    boType: '',                                 // 排泄物の種類 mmlFs03
+    boVolume: 0,                                // 排泄物の量 ? xs:decimal
+    boUnit: '',                                 // 排泄物の量の単位 mmlFs04 ?
+    boStatus: '',                               // 排泄物の性状。軟便、下痢、混濁など。大量・中等量、少量など数値化できない場合にはここに記載する。 ?
+    boColor: '',                                // 排泄物の色調。黄色、茶褐色など ?
+    boPathway: '',                              // 排泄経路、カテーテルやドレーン、ストマなど ?
+    boStartTime: '',                            // 排泄開始時間。観察を開始した時間を記録する。開始、終了の別なく記録をする場合にはこちらに時間を記入する。 ? xs:dateTime
+    boEndTime: '',                              // 排泄終了時間 ? xs:dateTime
+    boFrequency: [],                            // 一定時間内の排泄回数を表現する親エレメント *
+    boMemo: ''                                  // 排泄物に関するコメント、メモ。便秘3日目、出血は収束傾向など。 ?
 };
 
 var boFrequency = {
-    bofTimes: '',
-    bofPeriodStartTime: '',                     // xs:dateTim
-    bofPeriodEndTime: '',                       // xs:dateTim
-    bofMemo: ''
+    bofTimes: 0,                                // 一定期間内に観察された排泄回数 ? xs:decimal
+    bofPeriodStartTime: '',                     // 観察を開始した時間 ? xs:dateTim
+    bofPeriodEndTime: '',                       // 観察を終了した時間 ? xs:dateTim
+    bofMemo: ''                                 // 数値化されない頻度表現。頻回、乏尿など。 ?
 };
 ```
 
@@ -697,4 +697,399 @@ var simpleInjection = {
 ```
 
 #### 透析記録
-　開発中
+```javascript
+var simpleHemoDialysis = {
+    version: '',                                // バージョン
+    createDate: '',                             // 作成日 xs:dateTime
+    hemoDialysis: [],                           // 透析情報 * [hemoDialysis]
+    heMX: []                                    // HeMX * [heMX]
+};
+
+var hemoDialysis = {                            // このモジュールには透析に関するオーダー、実施内容、検査結果が含まれる
+    facility: {},                               // 施設情報、構造はMML共通形式を参照 simpleFacility
+    patient: {},                                // 患者情報、構造はmmlPi:PatientModuleを参照 simplePatient
+    note: '',                                   // 透析コメント ?
+    historySection: {},                         // 透析履歴 ? historySection
+    orderSection: {},                           // 透析指示情報 ? orderSection
+    progressSection: {},                        // 透析記録情報 ? progressSection
+    testResultSection: {}                       // 透析関連検査結果情報 ? testResultSection
+};
+
+var historySection = {
+    introduction: [],                           // 透析導入情報 * introduction obj.
+    bloodAccess: []                             // ブラッドアクセス * bloodAccess obj
+};
+
+var introduction = {                            // 透析導入情報
+    diagnosis: [],                              // 原疾患 * [diagnosis]
+    introDate: ''                               // 透析導入日 ? xs:date
+    facility: {}                                // 構造はMML共通形式(mmlFc:Facility)を参照 simpleFacility
+};
+
+var diagnosis = {
+    value: '',                                  // 原疾患
+    code: '',                                   // 疾患コード ?
+    system: ''                                  // 疾患コード体系名
+};
+
+var bloodAccess = {
+    baStatus: '',                               // ブラッドアクセス状態 良: active,不良: inactive ?
+    dateMade: '',                               // ブラッドアクセス作成日 ? xs:date
+    dateFirstUse: '',                           // ブラッドアクセス使用開始日 ? xs:date
+    dateEnd: '',                                // ブラッドアクセス使用終了日 ? xs:date
+    location: {},                               // ブラッドアクセス部位名、漢字を推奨 ? location
+};
+
+var location = {
+    value: '',                                  // ブラッドアクセス部位名、漢字を推奨
+    code: '',                                   // ブラッドアクセスID ?
+    tableId: ''                                 // テーブルID
+};
+
+var orderSection = {                            // 透析指示情報
+    orders: [],                                 // オーダー単位 * [orders]
+    dailyOrder: []                              // 日々指示 * [dailyOrder]
+};
+
+var orders = {                                  // オーダー単位
+    orderStatus: '',                            // オーダ状態を識別するフラグ 現行オーダー: active, 変更オーダー: alteration
+    dateOrdered: '',                            // オーダー発行日 ? xs:date
+    dateEffective: '',                          // 変更オーダー発行日 ? xs:date
+    orderGroups: []                             // オーダーグループ + [orderGroups]
+};
+
+var orderGroups = {
+    effectiveDays: {},                          // 実効曜日 ?
+    timeShift: {},                              // 透析シフト名称 ?
+    method: [],                                 // 血液浄化方法 * [method]
+    dryWeight: {},                              // ドライウエイト ?
+    weightCorrection: {},                       // 重量補正 ?
+    bloodFlow: [],                              // 血液流量 *
+    dialyser: {},                               // ダイアライザー名称 ?
+    dialysate: [],                              // 透析液 *
+    dialysateFlow: [],                          // 透析液流量 *
+    dialysateTemp: [],                          // 透析液温度 *
+    substitution: [],                           // 補充液 *
+    needle: [],                                 // 穿刺針名称 *
+    medication: [],                             // 投薬 *
+    injection: [],                              // 注射 *
+    note: '',                                   // 備考 ?
+};
+
+var effectiveDays = {
+    weekday: []                                 // オーダ適用曜日 * [string]
+};
+
+var timeShift = {
+    value: '',                                  // 透析シフト名称
+    code: '',                                   // 時間帯コード ?
+    tableId: ''                                 // テーブルID
+};
+
+var method = {                                  // 血液浄化方法
+    methodName: {},                             // 血液浄化方法名称 methodName obj.
+    timeHdStart: {},                            // 開始時刻 ? timeHdStart obj.
+    timeHdEnd: {}                               // 終了時刻 ? timeHdEnd obj.
+};
+
+var methodName = {
+    value: '',                                  // 血液浄化方法名称
+    code: '',                                   // 血液浄化コード ?
+    tableId: ''                                 // テーブルID
+};
+
+var timeHdStart = {
+    value: '',                                  // 開始時刻 xs:duration vs. xs:date
+    timeDirection: ''                           // 時間方向 開始時刻前: before, 開始時刻後: after
+};
+
+var timeHdEnd = {
+    value: '',                                  // 終了時刻 xs:duration vs xs:date
+    timeDirection: ''                           // 時間方向 開始時刻前: before, 開始時刻後: after
+};
+
+var dryWeight = {
+    value: 0,                                   // ドライウエイト xs:decimal
+    unit: ''                                    // 単位 ? default=kg
+};
+
+var weightCorrection = {
+    value: 0,                                   // 重量補正 xs:decimal
+    unit: '',                                   // 単位 ? default=kg
+    cnote: ''                                   // コメント ?
+};
+
+var bloodFlow = {
+    flowRate: {},                               // 血液流量数値 flowRate obj.
+    timeHdStart: {},                            // 開始時刻 ? timeHdStart obj.
+    timeHdEnd: {}                               // 終了時刻 ? timeHdEnd obj.
+};
+
+var flowRate = {
+    value: 0,                                   // 血液流量数値 xs:decimal
+    unit: ''                                    // 単位 ? default=ml/min
+};
+
+var dialyser = {
+    value: '',                                  // ダイアライザー名称 ?
+    code: '',                                   // ダイアライザーID ?
+    type: '',                                   // コードの種類、当面は製品番号を使用 ?
+    membraneArea: 0,                            // 膜面積 ? xs:decimal
+    unit: ''                                    // 単位 ? default=m2
+};
+
+var dialysate = {
+    dialysateName: {},                          // 透析液 dialysateName obj.
+    timeHdStart: {},                            // 開始時刻 ? timeHdStart
+    timeHdEnd: {}                               // 終了時刻 ? timeHdEnd
+};
+
+var dialysateName = {
+    value: '',                                  // 透析液名称
+    code: '',                                   // 透析液ID ?
+    type: '',                                   // コードの種類、当面は薬価コードを使用 ?
+    modification: ''                            // 透析液調製 ?
+};
+
+var dialysateFlow = {
+    flowRate: {},                               // 透析液流量数値 flowRate obj.
+    timeHdStart: {},                            // 開始時刻 ? timeHdStart obj.
+    timeHdEnd: {}                               // 終了時刻 ? timeHdEnd obj.
+};
+
+var dialysateTemp = {
+    dialysateTempValue: {},                     // 透析液温度数値 dialysateTempValue obj.
+    timeHdStart: {},                            // 開始時刻 ? timeHdStart obj.
+    timeHdEnd: {}                               // 終了時刻 ? timeHdEnd obj.
+};
+
+var dialysateTempValue = {
+    value: 0,                                   // 透析液温度数値 xs:decimal
+    unit: ''                                    // 単位 ? default=C
+};
+
+var substitution = {                            // 補充液
+    substitutionValue: {},                      // 補充液量 substitutionValue obj.
+    timeHdStart: {},                            // 開始時刻 ? timeHdStart obj.
+    timeHdEnd: {}                               // 終了時刻 ? timeHdEnd obj.
+};
+
+var substitutionValue = {
+    value: 0,                                   // 補充液量 xs:decimal
+    unit: '',                                   // 単位
+    dilution: ''                                //
+};
+
+var needle = {
+    value: '',                                  // 穿刺針名称
+    code: '',                                   // 穿刺針ID ?
+    type: '',                                   // コードの種類、当面は製品番号を使用 ?
+    position: ''                                // 使用部位 ?
+};
+
+var medication = {
+    drugName: {},                               // 薬剤名称 ? drugName obj.
+    dose: {},                                   // １回量 ? dose obj.
+    timeHd: {},                                 // 投与時刻 ? timeHd obj.
+    note: ''                                    // 備考 ?
+};
+
+var drugName = {
+    value: '',                                  // 薬剤名称
+    code: '',                                   // 内服薬ID ?
+    type: ''                                    // コードの種類、当面は薬価コードを使用
+};
+
+var dose = {
+    value: 0,                                   // １回量
+    unit: ''                                    // 単位 ?
+};
+
+var timeHd = {
+    value: '',                                  // 投与時刻 xs:duration vs. dateTime
+    timeDirection: ''                           // 時間方向 開始時刻前: before, 開始時刻後: after
+};
+
+var injection = {                               // 注射
+    drugName: {},                               // 注射薬名称 ? drugName
+    dose: {},                                   // １回量または投与速度 ? dose
+    timeHdStart: {},                            // 投与開始時 ? timeHdStart
+    timeHdEnd: {},                              // 投与終了時間 ? timeHdEnd
+    routeName: {},                              // 投与経路名称 ? routeName
+    note: ''                                    // 備考 ?
+};
+
+var routeName = {
+    value: '',                                  // 投与経路名称
+    code: '',                                   // 投与経路ID ?
+    tableId: ''                                 // hdInjectionRouteTable01
+};
+
+var dailyOrder = {                              // 日々指示
+    orderDateTime: '',                          // オーダーを発行した日時 ? xs:dateTime
+    dateEffective: '',                          // オーダー実行日 ? xs:date
+    timeShift: {},                              // 透析シフト名称 ?
+    method: [],                                 // 血液浄化方法 *
+    targetWeight: {},                           // 目標体重 ?
+    targetUF: {},                               // 実施除水量 ?
+    ufrPlan: [],                                // 除水速度設定 *
+    weightCorrection: {},                       // 重量補正 ?
+    bloodFlow: [],                              // 血液流量 *
+    dialyser: {},                               // ダイアライザー名称 ?
+    dialysate: [],                              // 透析液 *
+    dialysateFlow: [],                          // 透析液流量 *
+    dialysateTemp: [],                          // 透析液温度 *
+    needle: [],                                 // 穿刺針名称 *
+    medication: [],                             // 投薬 *
+    injection: [],                              // 注射 *
+    note: ''                                    // 備考 ?
+};
+
+var targetWeight = {
+    value: 0,                                   // 目標体重数値 xs:decimal
+    unit: ''                                    // 単位 ?　default=kg
+};
+
+var targetUF = {
+    value: 0,                                   // 実施除水量 xs:decimal
+    unit: ''                                    // 単位 ?　default=kg
+};
+
+var ufrPlan = {
+    ufRate: {},                                 // 除水速度設定
+    timeHdStart: {},                            // 開始時刻 ? timeHdStart obj.
+    timeHdEnd: {}                               // 終了時刻 ? timeHdEnd obj.
+};
+
+var ufRate = {
+    value: 0,                                   // 除水速度設定 xs:decimal
+    unit: ''                                    // 単位 ?　default=kg/h
+};
+
+var progressSection = {
+    dailyHDRecord: []                           // 日次HD記録 * [dailyHDRecord]
+};
+
+var dailyHDRecord = {
+    calendarDate: '',                           // 暦日付 ? xs:date
+    serialNumber: '',                           // 起算日は任意 ?
+    methodRecord: [],                           // 血液浄化法名称 * [methodRecord]
+    dryWeight: {},                              // ドライウェイト ?
+    preWeight: {},                              // 透析前体重 ?
+    postWeight: {},                             // 透析後体重 ?
+    totalUF: {},                                // 実施除水量 ?
+    weightCorrection: {},                       // 補正 ?
+    dialyser: {},                               // ダイアライザー名称 ?
+    dialysate: [],                              // 透析液 *
+    needle: [],                                 // 穿刺針名称 *
+    machine: {},                                // 機器名 ?
+    observation: [],                            // 観察記録 *
+    medication: [],                             // 投薬 *
+    injection: [],                              // 注射 *
+    note: ''                                    // 備考 ?
+};
+
+var methodRecord = {
+    value: '',                                  // 血液浄化法名称
+    code: '',                                   // 血液浄化法ID ?
+    tableId: '',                                // hdMethodTable01 ?
+    startDateTime: '',                          // 透析開始日時 ? xs:dateTime
+    endDateTime: ''                             // 透析終了日時 ? xs:dateTime
+};
+
+var preWeight = {
+    value: 0,                                   // 透析前体重 xs:decimal
+    unit: ''                                    // 単位 ? default=kg
+};
+
+var postWeight = {
+    value: 0,                                   // 透析後体重 xs:decimal
+    unit: ''                                    // 単位 ? default=kg
+};
+
+var totalUF = {
+    value: 0,                                   // 実施除水量数値 xs:decimal
+    unit: ''                                    // 単位 ? default=kg
+};
+
+var machine = {
+    value: '',                                  // 機器名
+    code: '',                                   // 機器ID ?
+    tableId: ''                                 // 機器識別コードテーブル． 施設毎に設定．hdMachineTable ?
+};
+
+var observation = {
+    timeHd: {},                                 // 人工腎臓開始時刻からの経過時間 ?
+    observationItem: [],                        // 観察項目 * [observationItem]
+    staffName: [],                              // 観察スタッフ名 * [staffName]
+    machineName: [],                            // 機器名 * [machineName]
+    note: ''                                    // 備考 ?
+};
+
+var observationItem = {
+    obItemName: {},                             // 観察項目名 obItemName
+    value: {}                                   // 観察値 ? value obj.
+};
+
+var obItemName = {
+    value: '',                                  // 観察項目名
+    code: '',                                   // 観察項目ID ?
+    tableId: ''                                 // 観察項目コードテーブル hdObservationTable01 ?
+};
+
+var value = {
+    value: '',                                  // 観察値
+    unit: ''                                    // 単位 ?
+};
+
+var staffName = {
+    value: '',                                  // 観察スタッフ名
+    code: '',                                   // スタッフID ?
+    type: ''                                    // IDタイプ ?
+};
+
+var machineName = {
+    value: '',                                  // 機器名
+    code: '',                                   // 機器ID ?
+    tableId: ''                                 // 機器識別コードテーブル． 施設毎に設定．hdMachineTable ?
+};
+
+var testResultSection = {
+    testResultItem: []                          // 検査結果 * [testResultItem]
+};
+
+var testResultItem = {
+    calendarDate: '',                           // 暦日付 ? xs:date
+    testCondition: {},                          // 検査条件 ? testCondition
+    timeHd: {},                                 // 実施時刻 ? timeHd
+    testItemGroup: []                           // 検査項目グループ * [testItemGroup]
+};
+
+var testCondition = {
+    value: '',                                  // 検査条件
+    code: '',                                   // 条件ID ?
+    tableId: ''                                 // hdTestConditionTable01 ?
+};
+
+var testItemGroup = {
+    testName: {},                               // 検査名称 ? testName
+    testResult: {},                             // 検査結果 ? testResult
+    note: '',                                   // 備考 ?
+    extRef: []                                  // 検査結果外部参照 * [mmlCm:extRef]
+};
+
+var testName = {
+    value: '',                                  // 検査名称
+    code: '',                                   // 検査ID ?
+    type: ''                                    // コードの種類、当面はレセ電算コードを使用 ?
+};
+
+var testResult = {
+    value: '',                                  // 検査結果
+    unit: ''                                    // 単位 ?
+};
+
+var heMX = {
+    extRef: []                                  // 外部参照 * [mmlCm:extRef]
+};
+```
